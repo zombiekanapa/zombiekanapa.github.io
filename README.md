@@ -4,6 +4,10 @@
 
 # Run and deploy your AI Studio app
 
+google-site-verification: google695e6fc0ed122b8c.html
+
+google695e6fc0ed122b8c.html
+
 This contains everything you need to run your app locally.
 
 View your app in AI Studio: https://ai.studio/apps/203f79d4-342e-4668-878b-214b33256bf2
