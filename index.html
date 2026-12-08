@@ -1,129 +1,2660 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zombie Kanapa - Official Nexus</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>☢ ZOMBIE DRUMZ ☢ — Breakbeat & IDM Workstation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            void: '#030503',
+            surface: '#070B07',
+            surfaceAlt: '#0B120B',
+            line: '#1B3B22',
+            lineBright: '#00FF66',
+            neon: '#00FF66',
+            phosphor: '#22C55E',
+            mint: '#4ADE80',
+          }
         }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #0a0e27;
-            overflow: hidden;
-        }
-        .navbar {
-            background: rgba(10, 14, 39, 0.98);
-            backdrop-filter: blur(10px);
-            padding: 12px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-        }
-        .navbar-brand {
-            font-size: 18px;
-            font-weight: 900;
-            color: #00ff88;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
-        }
-        .navbar-links {
-            display: flex;
-            gap: 30px;
-            list-style: none;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-        .navbar-links a {
-            color: #e0e0e0;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 600;
-            text-transform: uppercase;
-            transition: all 0.3s ease;
-            position: relative;
-            letter-spacing: 0.5px;
-        }
-        .navbar-links a:hover {
-            color: #00ff88;
-            text-shadow: 0 0 8px rgba(0, 255, 136, 0.5);
-            transform: translateY(-2px);
-        }
-        .navbar-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: #00ff88;
-            transition: width 0.3s ease;
-        }
-        .navbar-links a:hover::after {
-            width: 100%;
-        }
-        .figma-container {
-            width: 100%;
-            height: calc(100vh - 60px);
-            background: #000;
-            margin-top: 60px;
-            overflow: hidden;
-        }
-        .figma-embed {
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: block;
-        }
-        @media (max-width: 768px) {
-            .navbar {
-                flex-direction: column;
-                gap: 12px;
-                padding: 12px 15px;
-                height: auto;
-            }
-            .navbar-links {
-                gap: 15px;
-                justify-content: center;
-                width: 100%;
-            }
-            .navbar-links a {
-                font-size: 11px;
-            }
-            .figma-container {
-                height: calc(100vh - 120px);
-            }
-        }
-    </style>
-</head>
-<body>
-    <nav class="navbar">
-        <div class="navbar-brand">☢ ZOMBIE</div>
-        <ul class="navbar-links">
-            <li><a href="https://github.com/zombiekanapa" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li><a href="https://huggingface.co/zombiekanapa" target="_blank" rel="noopener noreferrer">HuggingFace</a></li>
-            <li><a href="https://zombiekanapa.bandcamp.com/" target="_blank" rel="noopener noreferrer">Bandcamp</a></li>
-            <li><a href="https://www.youtube.com/@zombiekanapa" target="_blank" rel="noopener noreferrer">YouTube</a></li>
-            <li><a href="https://www.instagram.com/kanapazombie/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="https://zombie.free.site.pro" target="_blank" rel="noopener noreferrer">Blog</a></li>
-            <li><a href="https://share.gemini.google/MLd2FEmbdpj5" target="_blank" rel="noopener noreferrer">Open GEM</a></li>
-            <li><a href="https://safetyscan.lovable.app/" target="_blank" rel="noopener noreferrer">SafetyScan (Lovable)</a></li>
-            <li><a href="https://share.gemini.google/cXHVxb1hfeXQ" target="_blank" rel="noopener noreferrer">SafetyScan (Gemini)</a></li>
-        </ul>
-    </nav>
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      border-radius: 2px;
+    }
 
-    <div class="figma-container">
-        <iframe class="figma-embed" src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fmake%2F0EJt3y3CLKnBKIcc09zakk%2FLanding-Page-Design%3Ft%3DSnKzTalxkvPsniHn-1" allowfullscreen></iframe>
-    </div>
+    html, body {
+      background-color: #030503;
+      color: #D1FAE5;
+      font-family: 'JetBrains Mono', monospace;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* Minimalistic 1px outline geometry & high-contrast phosphor active states */
+    .zd-box {
+      background-color: #070B07;
+      border: 1px solid #1B3B22;
+    }
+
+    .zd-box-bright {
+      background-color: #081209;
+      border: 1px solid #22C55E;
+    }
+
+    .zd-btn {
+      background-color: #070B07;
+      color: #86EFAC;
+      border: 1px solid #1F4728;
+      transition: background-color 0.06s linear, color 0.06s linear, border-color 0.06s linear;
+      cursor: pointer;
+    }
+
+    .zd-btn:hover:not(:disabled) {
+      border-color: #00FF66;
+      color: #00FF66;
+      background-color: #0C1B0E;
+    }
+
+    .zd-btn:active:not(:disabled),
+    .zd-btn.triggered {
+      background-color: #00FF66;
+      color: #030503;
+      border-color: #00FF66;
+      font-weight: 800;
+    }
+
+    .zd-btn.active-state {
+      background-color: #00FF66;
+      color: #030503;
+      border-color: #00FF66;
+      font-weight: 800;
+    }
+
+    .zd-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* High-contrast green hairline sliders */
+    input[type="range"].zd-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+      height: 18px;
+    }
+
+    input[type="range"].zd-slider::-webkit-slider-runnable-track {
+      height: 2px;
+      background: #1B3B22;
+      border: none;
+    }
+
+    input[type="range"].zd-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 10px;
+      height: 16px;
+      background: #00FF66;
+      border: 1px solid #030503;
+      margin-top: -7px;
+    }
+
+    input[type="range"].zd-slider::-moz-range-track {
+      height: 2px;
+      background: #1B3B22;
+      border: none;
+    }
+
+    input[type="range"].zd-slider::-moz-range-thumb {
+      width: 10px;
+      height: 16px;
+      background: #00FF66;
+      border: 1px solid #030503;
+      border-radius: 2px;
+    }
+
+    /* Geometric Rotary Dial */
+    .zd-knob {
+      width: 42px;
+      height: 42px;
+      border-radius: 9999px;
+      background-color: #050805;
+      border: 1px solid #22C55E;
+      position: relative;
+      cursor: ns-resize;
+      touch-action: none;
+    }
+
+    .zd-knob:hover,
+    .zd-knob.dragging {
+      border-color: #00FF66;
+      background-color: #0B190D;
+    }
+
+    .zd-knob-needle {
+      position: absolute;
+      top: 3px;
+      left: 50%;
+      width: 2px;
+      height: 12px;
+      margin-left: -1px;
+      background-color: #00FF66;
+      transform-origin: 50% 18px;
+    }
+
+    /* Step playhead highlight without full grid re-render */
+    .step-cell.playhead-active {
+      border-color: #00FF66 !important;
+      outline: 1px solid #00FF66;
+      background-color: #133118 !important;
+    }
+
+    .step-cell.step-on {
+      background-color: #22C55E;
+      color: #030503;
+      border-color: #4ADE80;
+    }
+
+    .step-cell.step-on.playhead-active {
+      background-color: #00FF66 !important;
+      color: #030503 !important;
+    }
+
+    /* Android Phone Sequencer Frame */
+    .phone-frame {
+      background-color: #050805;
+      border: 1px solid #22C55E;
+    }
+
+    ::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #030503;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1B3B22;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #22C55E;
+    }
+  </style>
+</head>
+<body class="min-h-screen p-2 sm:p-4 flex flex-col items-center">
+
+  <!-- MAIN WORKSTATION CONTAINER -->
+  <div class="w-full max-w-[1440px] flex flex-col gap-3">
+
+    <!-- TOP HEADER: BRANDING, SCOPE/FFT & SAMPLE LOADER -->
+    <header class="zd-box grid grid-cols-1 lg:grid-cols-12 gap-3 p-3 items-center">
+      <div class="lg:col-span-4 flex flex-col gap-1">
+        <div class="flex items-center justify-between lg:justify-start gap-2.5">
+          <h1 class="text-base sm:text-lg font-extrabold tracking-widest text-[#00FF66]">
+            ☢ ZOMBIE DRUMZ ☢
+          </h1>
+          <span class="text-[10px] px-1.5 py-0.5 border border-[#22C55E] text-[#4ADE80] uppercase">
+            DSP-8 // 16-STEP
+          </span>
+        </div>
+        <p class="text-[11px] text-[#6EE7B7]/70">
+          Breakbeat Slicer · Groovebox · IDM Percussion Workstation
+        </p>
+      </div>
+
+      <!-- 60fps Oscilloscope / Spectrum Canvas -->
+      <div class="lg:col-span-5 relative h-14 bg-[#030503] border border-[#1B3B22] overflow-hidden">
+        <canvas id="visualizerCanvas" class="w-full h-full block"></canvas>
+        <div class="absolute top-1 left-2 flex items-center gap-2 pointer-events-none">
+          <span id="audioStatusLed" class="w-2 h-2 bg-[#00FF66]"></span>
+          <span id="sourceBadge" class="text-[10px] uppercase tracking-wider text-[#86EFAC] bg-[#030503]/90 px-1.5 py-0.5 border border-[#1B3B22]">
+            KIT: VINTAGE PROCEDURAL AMEN
+          </span>
+        </div>
+        <button id="vizModeBtn" class="zd-btn absolute bottom-1 right-1.5 text-[10px] px-2 py-0.5 uppercase">
+          SCOPE / FFT
+        </button>
+      </div>
+
+      <!-- Custom WAV/MP3 Slicer + Synth Reset -->
+      <div class="lg:col-span-3 flex flex-wrap items-center justify-start lg:justify-end gap-2">
+        <label for="audioFileInput" class="zd-btn px-3 py-2 text-xs font-bold uppercase flex items-center gap-1.5">
+          <span>[+ LOAD WAV/MP3]</span>
+        </label>
+        <input id="audioFileInput" type="file" accept="audio/*" class="hidden" />
+        <button id="resetSynthKitBtn" class="zd-btn px-3 py-2 text-xs uppercase" title="Restore Synthesized Vintage Amen Kit">
+          [SYNTH KIT]
+        </button>
+      </div>
+    </header>
+
+    <!-- TRANSPORT, AMEN/IDM MORPH, GLOBAL SLIDERS & PATTERNS -->
+    <section class="zd-box grid grid-cols-1 xl:grid-cols-12 gap-3 p-3 items-center">
+      <!-- Transport & IDM Mutation -->
+      <div class="xl:col-span-5 flex flex-wrap items-center gap-2">
+        <button id="playStopBtn" class="zd-btn px-4 py-2 text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5">
+          <span id="playStopIcon">▶</span>
+          <span id="playStopLabel">PLAY</span>
+        </button>
+
+        <button id="playRecBtn" class="zd-btn px-3 py-2 text-xs font-bold uppercase flex items-center gap-1.5" title="Start playback and record 15 seconds">
+          <span id="recDot" class="w-2 h-2 bg-[#4ADE80] inline-block"></span>
+          <span id="playRecLabel">PLAY:REC 15s</span>
+        </button>
+
+        <button id="mutateIdmBtn" class="zd-btn px-3 py-2 text-xs font-bold uppercase" title="Mutate slices into IDM percussion with randomized FX & parameters">
+          [MUTATE IDM]
+        </button>
+
+        <!-- AMEN / IDM Rotary Crossfade Dial -->
+        <div class="flex items-center gap-2 bg-[#030503] px-2.5 py-1 border border-[#1B3B22]" title="Drag vertically or scroll to blend AMEN and IDM percussion">
+          <div id="amenIdmKnob" role="slider" tabindex="0" aria-label="AMEN / IDM Mix" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" class="zd-knob shrink-0">
+            <div id="amenIdmKnobIndicator" class="zd-knob-needle" style="transform: rotate(0deg);"></div>
+          </div>
+          <div class="text-[10px] leading-tight">
+            <div class="text-[#6EE7B7]">AMEN / IDM</div>
+            <div id="amenIdmMixValue" class="text-xs font-extrabold text-[#00FF66]">50% IDM</div>
+            <div id="amenIdmMixSub" class="text-[9px] text-[#4ADE80]/70">50% AMEN · 50% IDM</div>
+          </div>
+        </div>
+
+        <button id="mutateAllFxBtn" class="zd-btn px-2.5 py-2 text-xs uppercase" title="Randomize per-slice FX toggles">
+          [FX CHAOS]
+        </button>
+        <button id="clearAllFxBtn" class="zd-btn px-2.5 py-2 text-xs uppercase" title="Bypass all slice FX">
+          [FX OFF]
+        </button>
+      </div>
+
+      <!-- BPM, Shuffle, Master Gain -->
+      <div class="xl:col-span-3 grid grid-cols-3 gap-2.5 bg-[#030503] p-2 border border-[#1B3B22]">
+        <div class="flex flex-col gap-1">
+          <div class="flex justify-between text-[10px]">
+            <span class="text-[#6EE7B7]">BPM</span>
+            <span id="bpmValue" class="text-[#00FF66] font-bold">164</span>
+          </div>
+          <input id="bpmSlider" type="range" min="80" max="200" value="164" class="zd-slider w-full" />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <div class="flex justify-between text-[10px]">
+            <span class="text-[#6EE7B7]">SHUF</span>
+            <span class="text-[#00FF66] font-bold"><span id="swingValue">12</span>%</span>
+          </div>
+          <input id="swingSlider" type="range" min="0" max="60" value="12" class="zd-slider w-full" />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <div class="flex justify-between text-[10px]">
+            <span class="text-[#6EE7B7]">VOL</span>
+            <span class="text-[#00FF66] font-bold"><span id="volumeValue">85</span>%</span>
+          </div>
+          <input id="volumeSlider" type="range" min="0" max="100" value="85" class="zd-slider w-full" />
+        </div>
+      </div>
+
+      <!-- Pattern Presets -->
+      <div class="xl:col-span-4 flex flex-wrap items-center justify-start xl:justify-end gap-1.5">
+        <span class="text-[10px] text-[#6EE7B7] uppercase mr-0.5">PAT:</span>
+        <button data-preset="classic" class="preset-btn zd-btn active-state px-2.5 py-1.5 text-xs uppercase">Classic Amen</button>
+        <button data-preset="jungle" class="preset-btn zd-btn px-2.5 py-1.5 text-xs uppercase">Jungle Chop</button>
+        <button data-preset="halftime" class="preset-btn zd-btn px-2.5 py-1.5 text-xs uppercase">Half-Time</button>
+        <button data-preset="mutate" class="preset-btn zd-btn px-2.5 py-1.5 text-xs uppercase">Mutate</button>
+        <button data-preset="clear" class="preset-btn zd-btn px-2.5 py-1.5 text-xs uppercase">Clear</button>
+      </div>
+    </section>
+
+    <!-- 15-SECOND SESSION CAPTURE & MONO 16-BIT 44100HZ EXPORT -->
+    <section class="zd-box p-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-3 flex-1">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-1 border border-[#22C55E] text-[10px] font-extrabold text-[#00FF66]">
+            MONO 16B/44.1K
+          </span>
+          <span id="recStatusText" class="text-xs text-[#A7F3D0]">
+            Press PLAY:REC 15s to capture 15s session
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2 bg-[#030503] px-2.5 py-1.5 border border-[#1B3B22] flex-1 max-w-sm">
+          <div class="flex-1 h-2 bg-[#070B07] border border-[#1B3B22] overflow-hidden">
+            <div id="recProgressBar" class="h-full w-0 bg-[#00FF66] transition-all duration-100"></div>
+          </div>
+          <span id="recTimerDisplay" class="text-xs font-bold text-[#00FF66] w-20 text-right">00.0 / 15s</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="exportWavBtn" disabled class="export-btn zd-btn px-3 py-1.5 text-xs font-bold uppercase">[EXPORT WAV]</button>
+        <button id="exportMp3Btn" disabled class="export-btn zd-btn px-3 py-1.5 text-xs font-bold uppercase">[EXPORT MP3]</button>
+        <button id="exportFlacBtn" disabled class="export-btn zd-btn px-3 py-1.5 text-xs font-bold uppercase">[EXPORT FLAC]</button>
+      </div>
+    </section>
+
+    <!-- SELECTED SLICE DSP FINE-TUNE BAR -->
+    <section class="zd-box p-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-[240px]">
+        <div id="selectedSliceBadge" class="w-8 h-8 border border-[#00FF66] bg-[#0B190D] flex items-center justify-center text-xs font-extrabold text-[#00FF66]">
+          S1
+        </div>
+        <div>
+          <div class="text-[10px] text-[#6EE7B7] uppercase">SELECTED SLICE DSP [KEYS 1–8]</div>
+          <div id="selectedSliceTitle" class="text-xs font-extrabold text-[#00FF66]">SLICE 1 — KICK 1 (PUNCH)</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 flex-1 bg-[#030503] p-2 border border-[#1B3B22]">
+        <div class="flex flex-col gap-1">
+          <div class="flex justify-between text-[10px]">
+            <span class="text-[#86EFAC]">PITCH</span>
+            <span id="paramPitchVal" class="text-[#00FF66] font-bold">+5 st</span>
+          </div>
+          <input id="paramPitch" type="range" min="-12" max="12" step="1" value="5" class="zd-slider w-full" />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <div class="flex justify-between text-[10px]">
+            <span class="text-[#86EFAC]">DIST</span>
+            <span id="paramDistVal" class="text-[#00FF66] font-bold">65%</span>
+          </div>
+          <input id="paramDist" type="range" min="10" max="100" step="1" value="65" class="zd-slider w-full" />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <div class="flex justify-between text-[10px]">
+            <span class="text-[#86EFAC]">RING HZ</span>
+            <span id="paramRingVal" class="text-[#00FF66] font-bold">240 Hz</span>
+          </div>
+          <input id="paramRing" type="range" min="40" max="1200" step="10" value="240" class="zd-slider w-full" />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <div class="flex justify-between text-[10px]">
+            <span class="text-[#86EFAC]">REPEAT</span>
+            <span id="paramRepeatVal" class="text-[#00FF66] font-bold">1/32 (4x)</span>
+          </div>
+          <input id="paramRepeat" type="range" min="2" max="8" step="1" value="4" class="zd-slider w-full" />
+        </div>
+
+        <div class="col-span-2 sm:col-span-1 flex flex-col gap-1">
+          <div class="flex justify-between text-[10px]">
+            <span class="text-[#86EFAC]">DELAY FB</span>
+            <span id="paramDelayVal" class="text-[#00FF66] font-bold">45%</span>
+          </div>
+          <input id="paramDelay" type="range" min="10" max="80" step="5" value="45" class="zd-slider w-full" />
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN 8-SLICE x 8-FX x 16-STEP SEQUENCER MATRIX -->
+    <main class="zd-box p-2.5 sm:p-3.5 overflow-x-auto">
+      <div class="min-w-[1060px] flex flex-col gap-2">
+        <div class="grid grid-cols-[205px_340px_1fr] gap-2.5 items-center pb-1.5 border-b border-[#1B3B22] text-[10px] uppercase tracking-wider text-[#6EE7B7]">
+          <div class="flex items-center justify-between px-1">
+            <span>SLICE / PAD</span>
+            <span>M / S</span>
+          </div>
+          <div class="text-center border border-[#1B3B22] bg-[#030503] py-1 text-[#86EFAC]">
+            PER-SLICE DSP FX MATRIX
+          </div>
+          <div class="grid gap-1 text-center" style="grid-template-columns: repeat(16, minmax(0, 1fr));">
+            <span class="text-[#00FF66] font-extrabold">1</span>
+            <span>2</span><span>3</span><span>4</span>
+            <span class="text-[#00FF66] font-extrabold">5</span>
+            <span>6</span><span>7</span><span>8</span>
+            <span class="text-[#00FF66] font-extrabold">9</span>
+            <span>10</span><span>11</span><span>12</span>
+            <span class="text-[#00FF66] font-extrabold">13</span>
+            <span>14</span><span>15</span><span>16</span>
+          </div>
+        </div>
+
+        <div id="sequencerRows" class="flex flex-col gap-1.5"></div>
+      </div>
+    </main>
+
+    <!-- =====================================================================
+         MIDI-USB (ABLETON LIVE STYLE: 2 MAPPING MODES) & WI-FI/BT + ANDROID PHONE SEQUENCER
+         ===================================================================== -->
+    <section class="grid grid-cols-1 xl:grid-cols-12 gap-3">
+
+      <!-- LEFT COLUMN (6 COLS): 2 MIDI-USB MAPPING OPTIONS (ABLETON LIVE STYLE) -->
+      <div class="xl:col-span-6 zd-box p-3 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1B3B22] pb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold tracking-wider text-[#00FF66] uppercase">
+              [MIDI-USB // ABLETON BRIDGE]
+            </span>
+            <span id="midiStatusBadge" class="text-[10px] px-1.5 py-0.5 border border-[#1B3B22] text-[#6EE7B7]">
+              MIDI: STANDBY
+            </span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <select id="midiInputSelect" class="bg-[#030503] border border-[#1F4728] text-[10px] text-[#86EFAC] px-2 py-1">
+              <option value="">NO MIDI INPUT DETECTED</option>
+            </select>
+            <button id="midiConnectBtn" class="zd-btn px-2.5 py-1 text-[10px] font-bold uppercase">
+              [SCAN USB-MIDI]
+            </button>
+          </div>
+        </div>
+
+        <!-- 2 Mapping Mode Switcher Tabs -->
+        <div class="grid grid-cols-2 gap-2">
+          <button id="midiModeLearnTab" class="zd-btn active-state py-1.5 px-2 text-[11px] font-bold uppercase">
+            1. MIDI LEARN (ABLETON CAPTURE)
+          </button>
+          <button id="midiModeTemplateTab" class="zd-btn py-1.5 px-2 text-[11px] font-bold uppercase">
+            2. ABLETON TEMPLATE MAP (CC/NOTE)
+          </button>
+        </div>
+
+        <!-- OPTION 1: MIDI LEARN PANEL -->
+        <div id="midiLearnPanel" class="flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[10px] text-[#6EE7B7] bg-[#030503] px-2.5 py-1.5 border border-[#1B3B22]">
+            <span id="midiLearnHint">Click LEARN on any function, then hit a MIDI pad/key/CC (or TEST SIM).</span>
+            <button id="midiSimulateIncomingBtn" class="zd-btn px-2 py-0.5 text-[10px] uppercase">
+              [SIMULATE MIDI IN]
+            </button>
+          </div>
+          <div id="midiLearnList" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-56 overflow-y-auto pr-0.5"></div>
+        </div>
+
+        <!-- OPTION 2: ABLETON TEMPLATE MAP PANEL -->
+        <div id="midiTemplatePanel" class="hidden flex-col gap-2">
+          <div class="flex items-center justify-between text-[10px] bg-[#030503] px-2.5 py-1.5 border border-[#1B3B22]">
+            <span class="text-[#86EFAC]">
+              Standard Ableton Drum Rack &amp; Transport Profile (CC 20–24 + Notes 36–43)
+            </span>
+            <button id="applyAbletonTemplateBtn" class="zd-btn px-2 py-0.5 text-[10px] font-bold uppercase">
+              [LOAD ABLETON MAP]
+            </button>
+          </div>
+          <div id="midiTemplateTable" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-56 overflow-y-auto pr-0.5 text-[10px]"></div>
+        </div>
+
+        <!-- Live MIDI Monitor Strip -->
+        <div class="bg-[#030503] border border-[#1B3B22] px-2.5 py-1.5 flex items-center justify-between text-[10px]">
+          <span class="text-[#6EE7B7] uppercase">MIDI IN MONITOR:</span>
+          <span id="midiMonitorReadout" class="text-[#00FF66] font-bold">WAITING FOR NOTE / CC...</span>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN (6 COLS): WI-FI / BLUETOOTH + ANDROID PHONE SIMPLE SEQUENCER -->
+      <div class="xl:col-span-6 zd-box p-3 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1B3B22] pb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold tracking-wider text-[#00FF66] uppercase">
+              [WI-FI / BT LINK + ANDROID PHONE SEQ]
+            </span>
+            <span id="wirelessStatusBadge" class="text-[10px] px-1.5 py-0.5 border border-[#1B3B22] text-[#6EE7B7]">
+              LINK: LOCAL BUS READY
+            </span>
+          </div>
+          <button id="toggleAndroidViewBtn" class="zd-btn active-state px-2.5 py-1 text-[10px] font-bold uppercase">
+            [ANDROID SEQUENCER: ON]
+          </button>
+        </div>
+
+        <!-- Wi-Fi / Local Sync & Bluetooth Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div class="bg-[#030503] border border-[#1B3B22] p-2 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between text-[10px]">
+              <span class="text-[#00FF66] font-bold uppercase">WI-FI / LOCAL ROOM SYNC</span>
+              <span id="wifiRoomCode" class="text-[#4ADE80]">ROOM: ZMB-808</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input id="wifiRoomInput" type="text" value="ZMB-808" maxlength="12" class="w-24 bg-[#070B07] border border-[#1F4728] px-2 py-1 text-[10px] text-[#00FF66] uppercase" />
+              <button id="wifiConnectBtn" class="zd-btn px-2 py-1 text-[10px] font-bold uppercase flex-1">
+                [PAIR / SYNC]
+              </button>
+              <button id="wifiCopyUrlBtn" class="zd-btn px-2 py-1 text-[10px] uppercase" title="Copy mobile controller sync link">
+                [COPY LINK]
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-[#030503] border border-[#1B3B22] p-2 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between text-[10px]">
+              <span class="text-[#00FF66] font-bold uppercase">BLUETOOTH (GATT / BRIDGE)</span>
+              <span id="btDeviceName" class="text-[#6EE7B7]">NONE</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="btScanBtn" class="zd-btn px-2.5 py-1 text-[10px] font-bold uppercase flex-1">
+                [SCAN BLUETOOTH]
+              </button>
+              <button id="btBridgeSimBtn" class="zd-btn px-2 py-1 text-[10px] uppercase" title="Simulate Android BT link if Web Bluetooth is unavailable">
+                [PAIR ANDROID BT]
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ANDROID PHONE SIMPLE SEQUENCER CONTROLLER (LIVE SYNCED) -->
+        <div id="androidSequencerPanel" class="phone-frame p-2.5 flex flex-col gap-2">
+          <div class="flex items-center justify-between border-b border-[#1B3B22] pb-1.5">
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-extrabold text-[#00FF66] uppercase">
+                📱 ANDROID PHONE SEQUENCER
+              </span>
+              <span id="androidActiveLaneLabel" class="text-[10px] text-[#86EFAC]">
+                LANE: 1 KICK 1
+              </span>
+            </div>
+            <div class="flex items-center gap-1">
+              <button id="androidPlayBtn" class="zd-btn px-2 py-0.5 text-[10px] font-bold uppercase">PLAY</button>
+              <button id="androidBpmDownBtn" class="zd-btn px-1.5 py-0.5 text-[10px] font-bold">-BPM</button>
+              <button id="androidBpmUpBtn" class="zd-btn px-1.5 py-0.5 text-[10px] font-bold">+BPM</button>
+              <button id="androidMutateBtn" class="zd-btn px-2 py-0.5 text-[10px] font-bold uppercase">IDM</button>
+            </div>
+          </div>
+
+          <!-- 8 Big Touch Drum Pads for Android Screen -->
+          <div id="androidPadsGrid" class="grid grid-cols-4 sm:grid-cols-8 gap-1"></div>
+
+          <!-- Large Touch-Friendly 16-Step Grid for Selected Lane -->
+          <div id="androidStepsGrid" class="grid grid-cols-8 sm:grid-cols-16 gap-1"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- FOOTER STATUS & KEYBOARD SHORTCUTS -->
+    <footer class="zd-box px-3 py-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#6EE7B7]">
+      <div class="flex flex-wrap items-center gap-3">
+        <span><strong class="text-[#00FF66]">[SPACE]</strong> PLAY/STOP</span>
+        <span><strong class="text-[#00FF66]">[1–8]</strong> TRIGGER SLICE</span>
+        <span><strong class="text-[#00FF66]">[1PX OUTLINE UI]</strong> BLACK &amp; GREEN</span>
+      </div>
+      <div id="toastMessage" class="text-[#00FF66] font-bold uppercase">
+        ZOMBIE DRUMZ READY
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    /**
+     * ☢ ZOMBIE DRUMZ ☢
+     * High-contrast Black & Green breakbeat slicer, groovebox sequencer,
+     * IDM percussion engine, 15s Mono 16-bit 44.1kHz recorder/exporter,
+     * Ableton-style MIDI-USB mapper, and Wi-Fi/BT Android Phone Sequencer.
+     */
+
+    const SLICE_DEFS = [
+      { id: 0, code: 'S1', name: 'Kick 1',      sub: 'Punch'  },
+      { id: 1, code: 'S2', name: 'Kick 2',      sub: 'Double' },
+      { id: 2, code: 'S3', name: 'Snare 1',     sub: 'Crack'  },
+      { id: 3, code: 'S4', name: 'Ghost Snare', sub: 'Sync'   },
+      { id: 4, code: 'S5', name: 'Closed Hat',  sub: '16th'   },
+      { id: 5, code: 'S6', name: 'Ride / Open', sub: 'Wash'   },
+      { id: 6, code: 'S7', name: 'Snare Crash', sub: 'Accent' },
+      { id: 7, code: 'S8', name: 'Shuffle Hat', sub: 'Roll'   },
+    ];
+
+    const FX_DEFS = [
+      { key: 'pitch',  label: 'PITCH',  title: 'Pitch Shift'     },
+      { key: 'dist',   label: 'DIST',   title: 'Distortion'      },
+      { key: 'ring',   label: 'RING',   title: 'Ring Modulator'  },
+      { key: 'comp',   label: 'COMP',   title: 'Compressor'      },
+      { key: 'repeat', label: 'REPEAT', title: 'Beat Repeat'     },
+      { key: 'echo',   label: 'ECHO',   title: 'Tape Echo'       },
+      { key: 'robot',  label: 'ROBOT',  title: 'Robot Resonator' },
+      { key: 'delay',  label: 'DELAY',  title: 'Tempo Delay'     },
+    ];
+
+    const PATTERNS = {
+      classic: [
+        [1,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0],
+        [0,0,1,0, 0,0,0,0, 0,0,0,1, 0,0,0,0],
+        [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+        [0,0,0,0, 0,0,0,1, 0,1,0,0, 0,0,0,1],
+        [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,0,0],
+        [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,0],
+        [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+        [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,1,0,0],
+      ],
+      jungle: [
+        [1,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,1,0],
+        [0,0,0,1, 0,0,0,0, 0,1,0,0, 0,0,0,0],
+        [0,0,0,0, 1,0,0,0, 0,0,1,0, 0,0,0,0],
+        [0,1,0,0, 0,0,0,1, 0,0,0,1, 0,1,0,0],
+        [1,0,1,0, 1,1,0,0, 1,0,1,0, 0,0,1,1],
+        [0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
+        [0,0,0,0, 0,0,0,0, 0,0,0,0, 1,0,0,0],
+        [0,0,1,0, 0,0,0,1, 0,0,0,0, 0,1,0,1],
+      ],
+      halftime: [
+        [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,0],
+        [0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,0,0],
+        [0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
+        [0,0,1,0, 0,0,0,1, 0,0,0,0, 0,1,0,0],
+        [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+        [0,0,0,0, 0,0,0,0, 0,0,0,0, 1,0,0,0],
+        [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+        [0,0,0,1, 0,0,0,1, 0,0,0,1, 0,0,0,1],
+      ],
+      clear: Array.from({ length: 8 }, () => Array(16).fill(0))
+    };
+
+    const IDM_ARCHETYPES = [
+      { id: 'fm_click',     label: 'FM Click'     },
+      { id: 'bit_sub',      label: 'Bit Sub-Pop'  },
+      { id: 'pitch_zap',    label: 'Laser Zap'    },
+      { id: 'grain_burst',  label: 'Grain Burst'  },
+      { id: 'bp_transient', label: 'Band Trans'   },
+      { id: 'glitch_tick',  label: 'Glitch Tick'  },
+      { id: 'comb_ping',    label: 'Comb Ping'    },
+      { id: 'rubber_pop',   label: 'Electro Pop'  },
+    ];
+
+    // Mappable Basic Functions for MIDI-USB (Ableton Live Style)
+    const MAPPABLE_FUNCTIONS = [
+      { id: 'play_stop',   label: 'PLAY / STOP',    defaultType: 'cc',   defaultNum: 20 },
+      { id: 'rec_15s',     label: 'REC 15s',        defaultType: 'cc',   defaultNum: 21 },
+      { id: 'mutate_idm',  label: 'MUTATE IDM',     defaultType: 'cc',   defaultNum: 22 },
+      { id: 'fx_chaos',    label: 'FX CHAOS',       defaultType: 'cc',   defaultNum: 23 },
+      { id: 'clear_fx',    label: 'CLEAR FX',       defaultType: 'cc',   defaultNum: 24 },
+      { id: 'next_preset', label: 'NEXT PRESET',    defaultType: 'cc',   defaultNum: 25 },
+      { id: 'slice_1',     label: 'SLICE 1 (KICK)', defaultType: 'note', defaultNum: 36 },
+      { id: 'slice_2',     label: 'SLICE 2 (KICK2)',defaultType: 'note', defaultNum: 37 },
+      { id: 'slice_3',     label: 'SLICE 3 (SNR1)', defaultType: 'note', defaultNum: 38 },
+      { id: 'slice_4',     label: 'SLICE 4 (GHOST)',defaultType: 'note', defaultNum: 39 },
+      { id: 'slice_5',     label: 'SLICE 5 (CHAT)', defaultType: 'note', defaultNum: 40 },
+      { id: 'slice_6',     label: 'SLICE 6 (OHAT)', defaultType: 'note', defaultNum: 41 },
+      { id: 'slice_7',     label: 'SLICE 7 (CRASH)',defaultType: 'note', defaultNum: 42 },
+      { id: 'slice_8',     label: 'SLICE 8 (SHUF)', defaultType: 'note', defaultNum: 43 },
+    ];
+
+    const state = {
+      isPlaying: false,
+      bpm: 164,
+      swing: 12,
+      masterVolume: 0.85,
+      amenIdmMix: 0.5,
+      currentStep: 0,
+      lastHighlightedStep: -1,
+      selectedSlice: 0,
+      vizMode: 'scope',
+      presetOrder: ['classic', 'jungle', 'halftime'],
+      presetCursor: 0,
+      grid: PATTERNS.classic.map(row => [...row]),
+      slices: SLICE_DEFS.map((def, idx) => ({
+        ...def,
+        idmLabel: IDM_ARCHETYPES[idx % IDM_ARCHETYPES.length].label,
+        idmSeed: idx * 137 + 41,
+        muted: false,
+        solo: false,
+        fx: {
+          pitch: false, dist: false, ring: false, comp: false,
+          repeat: false, echo: false, robot: false, delay: false,
+        },
+        params: {
+          pitchSemis: idx % 2 === 0 ? 5 : -4,
+          distDrive: 65,
+          ringFreq: 220 + idx * 55,
+          repeatCount: 4,
+          delayFeedback: 0.45,
+        }
+      })),
+      // MIDI-USB state: 'learn' | 'template'
+      midiMode: 'learn',
+      learningFuncId: null,
+      midiAccess: null,
+      selectedMidiInputId: '',
+      midiMappings: Object.fromEntries(
+        MAPPABLE_FUNCTIONS.map(fn => [fn.id, { type: fn.defaultType, num: fn.defaultNum }])
+      ),
+      // Wireless & Android phone sequencer state
+      wifiRoom: 'ZMB-808',
+      wifiConnected: false,
+      btConnected: false,
+      btName: 'NONE',
+      androidVisible: true,
+    };
+
+    // =========================================================================
+    // AUDIO ENGINE (PRECOMPUTED CURVES, ZERO-DRIFT LOOKAHEAD, 15s MONO EXPORT)
+    // =========================================================================
+    let audioCtx = null;
+    let masterGainNode = null;
+    let masterLimiterNode = null;
+    let analyserNode = null;
+    let recorderNode = null;
+    let sliceBuffers = [];
+    const distortionCurveCache = new Map();
+    const idmBufferCache = new Map();
+
+    const RECORD_DURATION_SEC = 15.0;
+    const TARGET_EXPORT_SR = 44100;
+    const recState = {
+      isRecording: false,
+      startTime: 0,
+      capturedChunks: [],
+      capturedSampleCount: 0,
+      nativeSampleRate: 44100,
+      recordedInt16: null,
+      uiInterval: null
+    };
+
+    let nextNoteTime = 0.0;
+    let schedulerTimerID = null;
+    const LOOKAHEAD_MS = 25.0;
+    const SCHEDULE_AHEAD_SEC = 0.1;
+
+    function getDistortionCurve(drivePercent) {
+      if (distortionCurveCache.has(drivePercent)) {
+        return distortionCurveCache.get(drivePercent);
+      }
+      const k = drivePercent * 2.8;
+      const nSamples = 16384;
+      const curve = new Float32Array(nSamples);
+      const deg = Math.PI / 180;
+      for (let i = 0; i < nSamples; i++) {
+        const x = (i * 2) / nSamples - 1;
+        curve[i] = ((3 + k) * x * 20 * deg) / (Math.PI + k * Math.abs(x));
+      }
+      distortionCurveCache.set(drivePercent, curve);
+      return curve;
+    }
+
+    function initAudioEngine() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+
+        masterGainNode = audioCtx.createGain();
+        masterGainNode.gain.value = state.masterVolume;
+
+        masterLimiterNode = audioCtx.createDynamicsCompressor();
+        masterLimiterNode.threshold.value = -3.0;
+        masterLimiterNode.knee.value = 6.0;
+        masterLimiterNode.ratio.value = 16.0;
+        masterLimiterNode.attack.value = 0.002;
+        masterLimiterNode.release.value = 0.08;
+
+        analyserNode = audioCtx.createAnalyser();
+        analyserNode.fftSize = 1024;
+        analyserNode.smoothingTimeConstant = 0.82;
+
+        recorderNode = audioCtx.createScriptProcessor(4096, 2, 2);
+        const silentTapGain = audioCtx.createGain();
+        silentTapGain.gain.value = 0.0;
+
+        recorderNode.onaudioprocess = (e) => {
+          if (!recState.isRecording) return;
+          const inL = e.inputBuffer.getChannelData(0);
+          const inR = e.inputBuffer.numberOfChannels > 1 ? e.inputBuffer.getChannelData(1) : inL;
+          const len = inL.length;
+          const monoBlock = new Float32Array(len);
+          for (let i = 0; i < len; i++) {
+            monoBlock[i] = 0.5 * (inL[i] + inR[i]);
+          }
+          recState.capturedChunks.push(monoBlock);
+          recState.capturedSampleCount += len;
+
+          const maxNativeSamples = Math.floor(recState.nativeSampleRate * RECORD_DURATION_SEC);
+          if (recState.capturedSampleCount >= maxNativeSamples) {
+            finalizeSessionRecording();
+          }
+        };
+
+        masterGainNode.connect(masterLimiterNode);
+        masterLimiterNode.connect(analyserNode);
+        analyserNode.connect(audioCtx.destination);
+
+        masterLimiterNode.connect(recorderNode);
+        recorderNode.connect(silentTapGain);
+        silentTapGain.connect(audioCtx.destination);
+
+        generateSyntheticAmenKit();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function generateSyntheticAmenKit() {
+      if (!audioCtx) return;
+      const sr = audioCtx.sampleRate;
+      sliceBuffers = [];
+      idmBufferCache.clear();
+
+      const renderSlice = (durationSec, renderFn) => {
+        const length = Math.floor(sr * durationSec);
+        const buffer = audioCtx.createBuffer(1, length, sr);
+        const data = buffer.getChannelData(0);
+        renderFn(data, sr, length);
+        for (let i = 0; i < length; i++) {
+          let s = Math.tanh(data[i] * 1.35);
+          data[i] = Math.round(s * 1024) / 1024;
+        }
+        return buffer;
+      };
+
+      const makeNoise = (len) => {
+        const arr = new Float32Array(len);
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99765 * b0 + white * 0.0990460;
+          b1 = 0.96300 * b1 + white * 0.2965164;
+          b2 = 0.57000 * b2 + white * 1.0526913;
+          arr[i] = (b0 + b1 + b2 + white * 0.1848) * 0.25 + white * 0.35;
+        }
+        return arr;
+      };
+
+      // S1: Kick 1
+      sliceBuffers.push(renderSlice(0.32, (data, sr, len) => {
+        const noise = makeNoise(len);
+        let phase = 0;
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          const freq = 54 + 115 * Math.exp(-t * 38);
+          phase += (2 * Math.PI * freq) / sr;
+          data[i] = Math.sin(phase) * Math.exp(-t * 11) * 0.95
+            + Math.sin(2 * Math.PI * 1400 * t) * Math.exp(-t * 140) * 0.35
+            + noise[i] * Math.exp(-t * 24) * 0.18;
+        }
+      }));
+
+      // S2: Kick 2
+      sliceBuffers.push(renderSlice(0.28, (data, sr, len) => {
+        const noise = makeNoise(len);
+        let phase = 0;
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          const freq = 58 + 130 * Math.exp(-t * 45);
+          phase += (2 * Math.PI * freq) / sr;
+          data[i] = Math.sin(phase) * Math.exp(-t * 13.5) * 0.9
+            + Math.sin(2 * Math.PI * 115 * t) * Math.exp(-t * 22) * 0.4
+            + noise[i] * Math.exp(-t * 30) * 0.22;
+        }
+      }));
+
+      // S3: Snare 1
+      sliceBuffers.push(renderSlice(0.34, (data, sr, len) => {
+        const noise = makeNoise(len);
+        let p1 = 0, p2 = 0, bp1 = 0, lp1 = 0;
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          p1 += (2 * Math.PI * (192 + 95 * Math.exp(-t * 55))) / sr;
+          p2 += (2 * Math.PI * (318 + 110 * Math.exp(-t * 45))) / sr;
+          const shell = (Math.sin(p1) * 0.6 + Math.sin(p2) * 0.4) * Math.exp(-t * 18);
+          const hp = noise[i] - lp1;
+          lp1 += 0.28 * hp;
+          bp1 += 0.35 * (hp - bp1);
+          data[i] = shell * 0.78 + (hp * 0.65 + bp1 * 0.55) * Math.exp(-t * 12.5) * 0.85;
+        }
+      }));
+
+      // S4: Ghost Snare
+      sliceBuffers.push(renderSlice(0.22, (data, sr, len) => {
+        const noise = makeNoise(len);
+        let p1 = 0, lp = 0;
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          p1 += (2 * Math.PI * (215 + 60 * Math.exp(-t * 65))) / sr;
+          const hp = noise[i] - lp;
+          lp += 0.32 * hp;
+          data[i] = Math.sin(p1) * Math.exp(-t * 28) * 0.45 + hp * Math.exp(-t * 22) * 0.55;
+        }
+      }));
+
+      // S5: Closed Hat
+      sliceBuffers.push(renderSlice(0.18, (data, sr, len) => {
+        const ratios = [1, 1.342, 1.618, 1.923, 2.361, 2.89];
+        let lp1 = 0, lp2 = 0;
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          let metal = 0;
+          for (let r = 0; r < ratios.length; r++) {
+            metal += Math.sign(Math.sin(2 * Math.PI * 540 * ratios[r] * t));
+          }
+          const raw = (metal / ratios.length) * 0.55 + (Math.random() * 2 - 1) * 0.45;
+          const hp1 = raw - lp1; lp1 += 0.58 * hp1;
+          const hp2 = hp1 - lp2; lp2 += 0.58 * hp2;
+          data[i] = hp2 * Math.exp(-t * 36) * 0.85;
+        }
+      }));
+
+      // S6: Ride / Open Hat
+      sliceBuffers.push(renderSlice(0.48, (data, sr, len) => {
+        const ratios = [1, 1.414, 1.732, 2.236, 2.71, 3.19];
+        let lp1 = 0;
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          let metal = 0;
+          for (let r = 0; r < ratios.length; r++) {
+            metal += Math.sin(2 * Math.PI * 490 * ratios[r] * t + Math.sin(2 * Math.PI * 190 * t) * 0.5);
+          }
+          const bell = Math.sin(2 * Math.PI * 2650 * t) * Math.exp(-t * 16) * 0.35;
+          const raw = (metal / ratios.length) * 0.65 + (Math.random() * 2 - 1) * 0.4 + bell;
+          const hp = raw - lp1; lp1 += 0.42 * hp;
+          data[i] = hp * Math.exp(-t * 7.2) * 0.8;
+        }
+      }));
+
+      // S7: Snare Crash
+      sliceBuffers.push(renderSlice(0.55, (data, sr, len) => {
+        const noise = makeNoise(len);
+        let p1 = 0, lp = 0;
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          p1 += (2 * Math.PI * (188 + 110 * Math.exp(-t * 48))) / sr;
+          const hp = noise[i] - lp; lp += 0.25 * hp;
+          const crash = Math.sin(2 * Math.PI * 3120 * t + noise[i] * 2.2) * Math.exp(-t * 6.5) * 0.35;
+          data[i] = Math.sin(p1) * Math.exp(-t * 15) * 0.72 + hp * Math.exp(-t * 7.5) * 0.85 + crash;
+        }
+      }));
+
+      // S8: Shuffle Hat
+      sliceBuffers.push(renderSlice(0.24, (data, sr, len) => {
+        const noise = makeNoise(len);
+        let lp = 0;
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          const hp = noise[i] - lp; lp += 0.45 * hp;
+          data[i] = Math.sin(2 * Math.PI * 410 * t) * Math.exp(-t * 42) * 0.45
+            + Math.sign(Math.sin(2 * Math.PI * 820 * t)) * Math.exp(-t * 28) * 0.3
+            + hp * Math.exp(-t * 19) * 0.65;
+        }
+      }));
+
+      document.getElementById('sourceBadge').textContent = 'KIT: VINTAGE PROCEDURAL AMEN';
+    }
+
+    function analyzePercussionOnsetsAndClassify(monoSamples, sr, desiredSlices = 8) {
+      const totalLen = monoSamples.length;
+      if (totalLen === 0) return [];
+
+      const frameSize = Math.max(128, Math.floor(sr * 0.012));
+      const hopSize = Math.max(64, Math.floor(sr * 0.006));
+      const numFrames = Math.max(1, Math.floor((totalLen - frameSize) / hopSize) + 1);
+
+      const energies = new Float32Array(numFrames);
+      const highRatios = new Float32Array(numFrames);
+      const lowEnergies = new Float32Array(numFrames);
+
+      let maxEnergy = 1e-6;
+      for (let f = 0; f < numFrames; f++) {
+        const start = f * hopSize;
+        const end = Math.min(totalLen, start + frameSize);
+        let sumSq = 0, highDiffSq = 0, lowAccum = 0;
+        let prev = monoSamples[start] || 0;
+
+        for (let i = start; i < end; i++) {
+          const s = monoSamples[i];
+          sumSq += s * s;
+          const diff = s - prev;
+          highDiffSq += diff * diff;
+          prev = s;
+        }
+        const win = 4;
+        for (let i = start; i < end - win; i += win) {
+          const avg = (monoSamples[i] + monoSamples[i + 1] + monoSamples[i + 2] + monoSamples[i + 3]) * 0.25;
+          lowAccum += avg * avg;
+        }
+        const rms = Math.sqrt(sumSq / Math.max(1, end - start));
+        energies[f] = rms;
+        lowEnergies[f] = Math.sqrt(lowAccum / Math.max(1, Math.floor((end - start) / win)));
+        highRatios[f] = Math.min(1, Math.sqrt(highDiffSq / Math.max(1, end - start)) / Math.max(1e-5, rms * 1.45));
+        if (rms > maxEnergy) maxEnergy = rms;
+      }
+
+      const flux = new Float32Array(numFrames);
+      for (let f = 1; f < numFrames; f++) {
+        const jump = energies[f] - energies[f - 1] * 0.85;
+        flux[f] = jump > 0 ? jump / maxEnergy : 0;
+      }
+
+      const minGapFrames = Math.max(2, Math.floor((sr * 0.055) / hopSize));
+      const peaks = [];
+      for (let f = 1; f < numFrames - 1; f++) {
+        if (flux[f] > 0.08 && flux[f] >= flux[f - 1] && flux[f] >= flux[f + 1]) {
+          const sampleIdx = Math.max(0, f * hopSize - Math.floor(hopSize * 0.5));
+          const lastPeak = peaks[peaks.length - 1];
+          if (!lastPeak || (f - lastPeak.frame) >= minGapFrames) {
+            peaks.push({ frame: f, sampleIdx, score: flux[f] });
+          } else if (flux[f] > lastPeak.score) {
+            peaks[peaks.length - 1] = { frame: f, sampleIdx, score: flux[f] };
+          }
+        }
+      }
+
+      if (peaks.length === 0 || peaks[0].sampleIdx > sr * 0.04) {
+        peaks.unshift({ frame: 0, sampleIdx: 0, score: 0.5 });
+      }
+
+      const topCandidates = [...peaks]
+        .sort((a, b) => b.score - a.score)
+        .slice(0, desiredSlices)
+        .sort((a, b) => a.sampleIdx - b.sampleIdx);
+
+      while (topCandidates.length < desiredSlices) {
+        const idx = topCandidates.length;
+        const fallbackIdx = Math.min(totalLen - 1, Math.floor((idx / desiredSlices) * totalLen));
+        const tooClose = topCandidates.some(p => Math.abs(p.sampleIdx - fallbackIdx) < sr * 0.04);
+        if (!tooClose) {
+          topCandidates.push({ frame: Math.min(numFrames - 1, Math.floor(fallbackIdx / hopSize)), sampleIdx: fallbackIdx, score: 0.1 });
+          topCandidates.sort((a, b) => a.sampleIdx - b.sampleIdx);
+        } else {
+          break;
+        }
+      }
+
+      return topCandidates.map((peak, idx) => {
+        const nextPeakIdx = idx < topCandidates.length - 1 ? topCandidates[idx + 1].sampleIdx : totalLen;
+        const endIdx = Math.min(totalLen, nextPeakIdx, peak.sampleIdx + Math.floor(sr * 0.42));
+        const shotLen = Math.max(Math.floor(sr * 0.03), endIdx - peak.sampleIdx);
+        const fStart = Math.min(numFrames - 1, Math.floor(peak.sampleIdx / hopSize));
+        const fEnd = Math.min(numFrames, fStart + 6);
+        let lowAvg = 0, highAvg = 0, rmsAvg = 0, count = 0;
+        for (let k = fStart; k < fEnd; k++) {
+          lowAvg += lowEnergies[k];
+          highAvg += highRatios[k];
+          rmsAvg += energies[k];
+          count++;
+        }
+        lowAvg /= Math.max(1, count);
+        highAvg /= Math.max(1, count);
+        rmsAvg /= Math.max(1, count);
+        const lowDominance = lowAvg / Math.max(1e-5, rmsAvg);
+
+        let percType = 'SNARE';
+        let subLabel = 'Snare / Rim';
+        if (highAvg > 0.56 && lowDominance < 0.45) {
+          percType = 'HI-HAT';
+          subLabel = shotLen < sr * 0.14 ? 'Closed Hat' : 'Open Hat';
+        } else if (lowDominance >= 0.45 && highAvg < 0.52) {
+          percType = 'KICK';
+          subLabel = 'Kick Drum';
+        }
+        return { startSample: peak.sampleIdx, length: shotLen, percType, subLabel };
+      });
+    }
+
+    async function loadCustomBreakFile(file) {
+      if (!file) return;
+      initAudioEngine();
+      try {
+        showToast(`SLICING "${file.name}"...`);
+        const arrayBuffer = await file.arrayBuffer();
+        const decoded = await audioCtx.decodeAudioData(arrayBuffer);
+        const totalSamples = decoded.length;
+        const sr = decoded.sampleRate;
+        const mono = new Float32Array(totalSamples);
+        for (let i = 0; i < totalSamples; i++) {
+          let s = 0;
+          for (let ch = 0; ch < decoded.numberOfChannels; ch++) s += decoded.getChannelData(ch)[i];
+          mono[i] = s / decoded.numberOfChannels;
+        }
+
+        const shots = analyzePercussionOnsetsAndClassify(mono, sr, 8);
+        const newBuffers = [];
+        const counts = { KICK: 0, SNARE: 0, 'HI-HAT': 0 };
+
+        for (let s = 0; s < 8; s++) {
+          const shot = shots[s] || {
+            startSample: Math.floor((s / 8) * totalSamples),
+            length: Math.floor(totalSamples / 8),
+            percType: 'SNARE',
+            subLabel: 'Chop'
+          };
+          const startSample = Math.max(0, Math.min(totalSamples - 1, shot.startSample));
+          const len = Math.max(64, Math.min(shot.length, totalSamples - startSample));
+          const buf = audioCtx.createBuffer(1, len, sr);
+          const out = buf.getChannelData(0);
+          const atk = Math.min(Math.floor(sr * 0.002), Math.floor(len / 8));
+          const rel = Math.min(Math.floor(sr * 0.018), Math.floor(len / 3));
+          for (let i = 0; i < len; i++) {
+            let sample = mono[startSample + i];
+            if (i < atk) sample *= i / Math.max(1, atk);
+            if (i > len - rel) {
+              const rPos = (len - i) / Math.max(1, rel);
+              sample *= rPos * rPos;
+            }
+            out[i] = sample;
+          }
+          newBuffers.push(buf);
+          counts[shot.percType] = (counts[shot.percType] || 0) + 1;
+          state.slices[s].name = `${shot.percType} ${counts[shot.percType]}`;
+          state.slices[s].sub = shot.subLabel;
+        }
+
+        sliceBuffers = newBuffers;
+        idmBufferCache.clear();
+        document.getElementById('sourceBadge').textContent = `LOOP: ${file.name.toUpperCase().slice(0, 24)}`;
+        selectSlice(state.selectedSlice);
+        showToast(`SLICED ${counts.KICK} KICKS / ${counts.SNARE} SNARES / ${counts['HI-HAT']} HATS`);
+      } catch (err) {
+        console.error(err);
+        showToast('AUDIO DECODE ERROR');
+      }
+    }
+
+    function getIdmPercussionBuffer(sliceIndex, seed) {
+      const cacheKey = `${sliceIndex}:${seed}`;
+      if (idmBufferCache.has(cacheKey)) {
+        return idmBufferCache.get(cacheKey);
+      }
+      if (!audioCtx) return null;
+      const sr = audioCtx.sampleRate;
+      const arch = IDM_ARCHETYPES[sliceIndex % IDM_ARCHETYPES.length];
+
+      let sVal = (seed * 9301 + 49297) % 233280;
+      const rand = () => {
+        sVal = (sVal * 9301 + 49297) % 233280;
+        return sVal / 233280;
+      };
+
+      const dur = 0.09 + rand() * 0.2;
+      const len = Math.max(256, Math.floor(sr * dur));
+      const buf = audioCtx.createBuffer(1, len, sr);
+      const out = buf.getChannelData(0);
+
+      const steps = Math.pow(2, 3 + Math.floor(rand() * 5));
+      const holdFactor = 1 + Math.floor(rand() * 12);
+      let heldSample = 0;
+      let phase1 = rand() * Math.PI * 2;
+      let phase2 = rand() * Math.PI * 2;
+      let lpState = 0;
+      const startFreq = 180 + rand() * 2400;
+      const endFreq = 45 + rand() * 680;
+      const modRatio = 1.5 + rand() * 9.5;
+      const modIndex = 4 + rand() * 26;
+
+      for (let i = 0; i < len; i++) {
+        const t = i / sr;
+        const norm = i / len;
+        let sample = 0;
+        switch (arch.id) {
+          case 'fm_click': {
+            const cF = startFreq * Math.exp(-norm * 6) + 50;
+            phase2 += (2 * Math.PI * cF * modRatio) / sr;
+            phase1 += (2 * Math.PI * cF) / sr;
+            sample = Math.sin(phase1 + Math.sin(phase2) * modIndex * Math.exp(-norm * 14)) * Math.exp(-norm * 12);
+            break;
+          }
+          case 'bit_sub': {
+            phase1 += (2 * Math.PI * (42 + 95 * Math.exp(-norm * 18))) / sr;
+            sample = Math.tanh(Math.sin(phase1) * 3.8) * Math.exp(-norm * 7.5) + (rand() * 2 - 1) * Math.exp(-norm * 45) * 0.6;
+            break;
+          }
+          case 'pitch_zap': {
+            phase1 += (2 * Math.PI * (650 + rand() * 2000) * Math.pow(0.18, norm * 2.2)) / sr;
+            sample = (Math.sin(phase1) * 0.7 + Math.sign(Math.sin(phase1)) * 0.3) * Math.exp(-norm * 8.5);
+            break;
+          }
+          case 'grain_burst': {
+            const env = Math.pow(Math.abs(Math.sin(Math.PI * (20 + rand() * 40) * t)), 3);
+            phase1 += (2 * Math.PI * (240 + rand() * 1900)) / sr;
+            sample = (Math.sin(phase1) * 0.55 + (rand() * 2 - 1) * 0.65) * env * Math.exp(-norm * 4.2);
+            break;
+          }
+          default: {
+            const n = rand() * 2 - 1;
+            lpState += (0.08 + rand() * 0.25) * (n - lpState);
+            phase1 += (2 * Math.PI * (endFreq + startFreq * 0.5 * Math.exp(-norm * 6))) / sr;
+            sample = ((n - lpState) * 1.8 + Math.sin(phase1) * 0.7) * Math.exp(-norm * 10);
+          }
+        }
+        if (i % holdFactor === 0) {
+          heldSample = Math.round(sample * steps) / steps;
+        }
+        out[i] = Math.tanh(heldSample * 1.45);
+      }
+
+      idmBufferCache.set(cacheKey, buf);
+      return buf;
+    }
+
+    function createSliceFxChain(slice, params, sixteenthSec, now) {
+      const fx = slice.fx;
+      const sliceInputGain = audioCtx.createGain();
+      sliceInputGain.gain.value = 1.0;
+      let currentNode = sliceInputGain;
+      let ringOsc = null;
+
+      if (fx.ring) {
+        const ringGain = audioCtx.createGain();
+        ringGain.gain.value = 0.0;
+        ringOsc = audioCtx.createOscillator();
+        ringOsc.type = 'sine';
+        ringOsc.frequency.setValueAtTime(params.ringFreq, now);
+        ringOsc.connect(ringGain.gain);
+        ringOsc.start(now);
+
+        const ringMix = audioCtx.createGain();
+        const dryPass = audioCtx.createGain();
+        dryPass.gain.value = 0.35;
+        const wetPass = audioCtx.createGain();
+        wetPass.gain.value = 0.95;
+
+        currentNode.connect(dryPass);
+        currentNode.connect(ringGain);
+        ringGain.connect(wetPass);
+        dryPass.connect(ringMix);
+        wetPass.connect(ringMix);
+        currentNode = ringMix;
+      }
+
+      if (fx.robot) {
+        const robotMix = audioCtx.createGain();
+        const robotDelay = audioCtx.createDelay(0.1);
+        robotDelay.delayTime.setValueAtTime(0.0075, now);
+        const robotFb = audioCtx.createGain();
+        robotFb.gain.value = 0.84;
+        const robotTone = audioCtx.createBiquadFilter();
+        robotTone.type = 'bandpass';
+        robotTone.frequency.value = 950;
+        robotTone.Q.value = 1.6;
+
+        currentNode.connect(robotMix);
+        currentNode.connect(robotDelay);
+        robotDelay.connect(robotTone);
+        robotTone.connect(robotFb);
+        robotFb.connect(robotDelay);
+        robotTone.connect(robotMix);
+        currentNode = robotMix;
+      }
+
+      if (fx.dist) {
+        const shaper = audioCtx.createWaveShaper();
+        shaper.curve = getDistortionCurve(params.distDrive);
+        shaper.oversample = '2x';
+        const distTrim = audioCtx.createGain();
+        distTrim.gain.value = 0.68;
+        currentNode.connect(shaper);
+        shaper.connect(distTrim);
+        currentNode = distTrim;
+      }
+
+      if (fx.comp) {
+        const comp = audioCtx.createDynamicsCompressor();
+        comp.threshold.setValueAtTime(-26, now);
+        comp.knee.setValueAtTime(4, now);
+        comp.ratio.setValueAtTime(12, now);
+        comp.attack.setValueAtTime(0.001, now);
+        comp.release.setValueAtTime(0.06, now);
+        const makeup = audioCtx.createGain();
+        makeup.gain.value = 1.65;
+        currentNode.connect(comp);
+        comp.connect(makeup);
+        currentNode = makeup;
+      }
+
+      const branchOut = audioCtx.createGain();
+      branchOut.gain.value = 1.0;
+      currentNode.connect(branchOut);
+
+      if (fx.echo) {
+        const echoDelay = audioCtx.createDelay(1.0);
+        echoDelay.delayTime.setValueAtTime(0.115, now);
+        const echoFilter = audioCtx.createBiquadFilter();
+        echoFilter.type = 'lowpass';
+        echoFilter.frequency.value = 2400;
+        const echoFb = audioCtx.createGain();
+        echoFb.gain.value = params.delayFeedback * 0.9;
+        const echoSend = audioCtx.createGain();
+        echoSend.gain.value = 0.55;
+
+        currentNode.connect(echoSend);
+        echoSend.connect(echoDelay);
+        echoDelay.connect(echoFilter);
+        echoFilter.connect(echoFb);
+        echoFb.connect(echoDelay);
+        echoFilter.connect(branchOut);
+      }
+
+      if (fx.delay) {
+        const syncDelay = audioCtx.createDelay(1.5);
+        syncDelay.delayTime.setValueAtTime(Math.min(0.95, sixteenthSec * 1.5), now);
+        const syncHp = audioCtx.createBiquadFilter();
+        syncHp.type = 'highpass';
+        syncHp.frequency.value = 320;
+        const syncFb = audioCtx.createGain();
+        syncFb.gain.value = params.delayFeedback;
+        const syncSend = audioCtx.createGain();
+        syncSend.gain.value = 0.52;
+
+        currentNode.connect(syncSend);
+        syncSend.connect(syncDelay);
+        syncDelay.connect(syncHp);
+        syncHp.connect(syncFb);
+        syncFb.connect(syncDelay);
+        syncHp.connect(branchOut);
+      }
+
+      return {
+        inputNode: sliceInputGain,
+        outputNode: branchOut,
+        stopRing: (stopTime) => {
+          if (ringOsc) {
+            try { ringOsc.stop(stopTime); } catch (_) {}
+          }
+        }
+      };
+    }
+
+    function triggerSlice(sliceIndex, when = null, flashUI = true) {
+      initAudioEngine();
+      if (!sliceBuffers[sliceIndex]) return;
+
+      const slice = state.slices[sliceIndex];
+      const anySolo = state.slices.some(s => s.solo);
+      if (anySolo && !slice.solo) return;
+      if (!anySolo && slice.muted) return;
+
+      const now = when !== null ? when : audioCtx.currentTime;
+      const amenBuffer = sliceBuffers[sliceIndex];
+      const fx = slice.fx;
+      const params = slice.params;
+      const mix = state.amenIdmMix;
+
+      const amenGainVal = Math.cos(mix * 0.5 * Math.PI);
+      const idmGainVal = Math.sin(mix * 0.5 * Math.PI);
+      const playbackRate = fx.pitch ? Math.pow(2, params.pitchSemis / 12) : 1.0;
+      const sixteenthSec = (60 / state.bpm) / 4;
+      const repeatCount = fx.repeat ? params.repeatCount : 1;
+      const repeatInterval = sixteenthSec / Math.max(2, params.repeatCount / 1.5);
+      let maxStopTime = now + (amenBuffer.duration / playbackRate) + 0.08;
+
+      if (amenGainVal > 0.005) {
+        const amenChain = createSliceFxChain(slice, params, sixteenthSec, now);
+        const amenMixGain = audioCtx.createGain();
+        amenMixGain.gain.setValueAtTime(amenGainVal, now);
+        amenChain.outputNode.connect(amenMixGain);
+        amenMixGain.connect(masterGainNode);
+
+        for (let r = 0; r < repeatCount; r++) {
+          const trigTime = now + r * repeatInterval;
+          const src = audioCtx.createBufferSource();
+          src.buffer = amenBuffer;
+          src.playbackRate.setValueAtTime(playbackRate, trigTime);
+          const repeatEnv = audioCtx.createGain();
+          const gainScale = fx.repeat ? Math.max(0.45, 1 - r * 0.1) : 1.0;
+          repeatEnv.gain.setValueAtTime(gainScale, trigTime);
+          src.connect(repeatEnv);
+          repeatEnv.connect(amenChain.inputNode);
+
+          if (fx.repeat && repeatCount > 1) {
+            const grainDur = Math.min(amenBuffer.duration / playbackRate, repeatInterval * 0.95);
+            repeatEnv.gain.setValueAtTime(gainScale, trigTime + grainDur * 0.75);
+            repeatEnv.gain.linearRampToValueAtTime(0.001, trigTime + grainDur);
+            src.start(trigTime, 0, grainDur);
+            maxStopTime = Math.max(maxStopTime, trigTime + grainDur + 0.05);
+          } else {
+            src.start(trigTime);
+            maxStopTime = Math.max(maxStopTime, trigTime + (amenBuffer.duration / playbackRate) + 0.05);
+          }
+        }
+        amenChain.stopRing(maxStopTime + 0.2);
+      }
+
+      if (idmGainVal > 0.005) {
+        const idmBuf = getIdmPercussionBuffer(sliceIndex, slice.idmSeed);
+        if (idmBuf) {
+          const idmChain = createSliceFxChain(slice, params, sixteenthSec, now);
+          const idmMixGain = audioCtx.createGain();
+          idmMixGain.gain.setValueAtTime(idmGainVal * 1.15, now);
+          idmChain.outputNode.connect(idmMixGain);
+          idmMixGain.connect(masterGainNode);
+
+          for (let r = 0; r < repeatCount; r++) {
+            const trigTime = now + r * repeatInterval;
+            const src = audioCtx.createBufferSource();
+            src.buffer = idmBuf;
+            src.playbackRate.setValueAtTime(playbackRate, trigTime);
+            const repeatEnv = audioCtx.createGain();
+            const gainScale = fx.repeat ? Math.max(0.45, 1 - r * 0.1) : 1.0;
+            repeatEnv.gain.setValueAtTime(gainScale, trigTime);
+            src.connect(repeatEnv);
+            repeatEnv.connect(idmChain.inputNode);
+
+            if (fx.repeat && repeatCount > 1) {
+              const grainDur = Math.min(idmBuf.duration / playbackRate, repeatInterval * 0.95);
+              repeatEnv.gain.setValueAtTime(gainScale, trigTime + grainDur * 0.75);
+              repeatEnv.gain.linearRampToValueAtTime(0.001, trigTime + grainDur);
+              src.start(trigTime, 0, grainDur);
+              maxStopTime = Math.max(maxStopTime, trigTime + grainDur + 0.05);
+            } else {
+              src.start(trigTime);
+              maxStopTime = Math.max(maxStopTime, trigTime + (idmBuf.duration / playbackRate) + 0.05);
+            }
+          }
+          idmChain.stopRing(maxStopTime + 0.2);
+        }
+      }
+
+      if (flashUI) {
+        const delayMs = Math.max(0, (now - audioCtx.currentTime) * 1000);
+        setTimeout(() => flashPadButton(sliceIndex), delayMs);
+      }
+    }
+
+    function nextStep() {
+      const sixteenthDuration = 0.25 * (60.0 / state.bpm);
+      const swingOffset = (state.currentStep % 2 === 1)
+        ? (state.swing / 100) * (sixteenthDuration * 0.5)
+        : -(state.swing / 100) * (sixteenthDuration * 0.5);
+      nextNoteTime += Math.max(0.02, sixteenthDuration + swingOffset);
+      state.currentStep = (state.currentStep + 1) % 16;
+    }
+
+    function scheduleStep(stepNumber, time) {
+      const delayMs = Math.max(0, (time - audioCtx.currentTime) * 1000);
+      setTimeout(() => {
+        if (state.isPlaying) {
+          updatePlayheadUI(stepNumber);
+        }
+      }, delayMs);
+
+      for (let s = 0; s < 8; s++) {
+        if (state.grid[s][stepNumber] === 1) {
+          triggerSlice(s, time, true);
+        }
+      }
+    }
+
+    function schedulerLoop() {
+      while (nextNoteTime < audioCtx.currentTime + SCHEDULE_AHEAD_SEC) {
+        scheduleStep(state.currentStep, nextNoteTime);
+        nextStep();
+      }
+      schedulerTimerID = setTimeout(schedulerLoop, LOOKAHEAD_MS);
+    }
+
+    function togglePlayStop() {
+      initAudioEngine();
+      if (state.isPlaying && recState.isRecording) {
+        finalizeSessionRecording();
+      }
+      state.isPlaying = !state.isPlaying;
+
+      const label = document.getElementById('playStopLabel');
+      const icon = document.getElementById('playStopIcon');
+      const btn = document.getElementById('playStopBtn');
+      const androidPlayBtn = document.getElementById('androidPlayBtn');
+
+      if (state.isPlaying) {
+        state.currentStep = 0;
+        nextNoteTime = audioCtx.currentTime + 0.03;
+        schedulerLoop();
+        btn.classList.add('active-state');
+        icon.textContent = '■';
+        label.textContent = 'STOP';
+        if (androidPlayBtn) {
+          androidPlayBtn.textContent = 'STOP';
+          androidPlayBtn.classList.add('active-state');
+        }
+      } else {
+        clearTimeout(schedulerTimerID);
+        updatePlayheadUI(-1);
+        btn.classList.remove('active-state');
+        icon.textContent = '▶';
+        label.textContent = 'PLAY';
+        if (androidPlayBtn) {
+          androidPlayBtn.textContent = 'PLAY';
+          androidPlayBtn.classList.remove('active-state');
+        }
+      }
+      broadcastWirelessState('transport');
+    }
+
+    // =========================================================================
+    // 15s CAPTURE & MONO 16-BIT 44100HZ EXPORT (WAV / MP3 / FLAC)
+    // =========================================================================
+    function startPlayAndRecord15s() {
+      initAudioEngine();
+      if (recState.isRecording) {
+        finalizeSessionRecording();
+        return;
+      }
+
+      recState.nativeSampleRate = audioCtx.sampleRate;
+      recState.capturedChunks = [];
+      recState.capturedSampleCount = 0;
+      recState.recordedInt16 = null;
+      recState.isRecording = true;
+      recState.startTime = performance.now();
+
+      document.querySelectorAll('.export-btn').forEach(b => b.disabled = true);
+
+      const recBtn = document.getElementById('playRecBtn');
+      const recLabel = document.getElementById('playRecLabel');
+      recBtn.classList.add('active-state');
+      recLabel.textContent = 'REC 15.0s';
+      document.getElementById('recStatusText').textContent = '● RECORDING 15s MONO 16-BIT 44100HZ...';
+
+      if (!state.isPlaying) {
+        togglePlayStop();
+      } else {
+        state.currentStep = 0;
+        nextNoteTime = audioCtx.currentTime + 0.02;
+      }
+
+      clearInterval(recState.uiInterval);
+      recState.uiInterval = setInterval(() => {
+        if (!recState.isRecording) {
+          clearInterval(recState.uiInterval);
+          return;
+        }
+        const elapsed = Math.min(RECORD_DURATION_SEC, (performance.now() - recState.startTime) / 1000);
+        const remaining = Math.max(0, RECORD_DURATION_SEC - elapsed);
+        document.getElementById('recProgressBar').style.width = `${(elapsed / RECORD_DURATION_SEC) * 100}%`;
+        document.getElementById('recTimerDisplay').textContent = `${elapsed.toFixed(1)} / 15s`;
+        recLabel.textContent = `REC ${remaining.toFixed(1)}s`;
+        if (elapsed >= RECORD_DURATION_SEC) {
+          finalizeSessionRecording();
+        }
+      }, 60);
+    }
+
+    function resampleMonoTo44100(samples, srcRate) {
+      if (srcRate === TARGET_EXPORT_SR) return samples;
+      const ratio = srcRate / TARGET_EXPORT_SR;
+      const outLength = Math.floor(samples.length / ratio);
+      const resampled = new Float32Array(outLength);
+      for (let i = 0; i < outLength; i++) {
+        const srcPos = i * ratio;
+        const idx0 = Math.floor(srcPos);
+        const idx1 = Math.min(samples.length - 1, idx0 + 1);
+        const frac = srcPos - idx0;
+        resampled[i] = samples[idx0] * (1 - frac) + samples[idx1] * frac;
+      }
+      return resampled;
+    }
+
+    function finalizeSessionRecording() {
+      if (!recState.isRecording) return;
+      recState.isRecording = false;
+      clearInterval(recState.uiInterval);
+      if (state.isPlaying) togglePlayStop();
+
+      const recBtn = document.getElementById('playRecBtn');
+      const recLabel = document.getElementById('playRecLabel');
+      recBtn.classList.remove('active-state');
+      recLabel.textContent = 'PLAY:REC 15s';
+
+      const maxNative = Math.floor(recState.nativeSampleRate * RECORD_DURATION_SEC);
+      const totalNative = Math.min(recState.capturedSampleCount, maxNative);
+      const merged = new Float32Array(totalNative);
+      let offset = 0;
+      for (const chunk of recState.capturedChunks) {
+        const take = Math.min(chunk.length, totalNative - offset);
+        if (take <= 0) break;
+        merged.set(chunk.subarray(0, take), offset);
+        offset += take;
+      }
+
+      const mono44k = resampleMonoTo44100(merged, recState.nativeSampleRate);
+      const int16 = new Int16Array(mono44k.length);
+      for (let i = 0; i < mono44k.length; i++) {
+        const c = Math.max(-1, Math.min(1, mono44k[i]));
+        int16[i] = c < 0 ? Math.round(c * 32768) : Math.round(c * 32767);
+      }
+
+      recState.recordedInt16 = int16;
+      const sec = (mono44k.length / TARGET_EXPORT_SR).toFixed(2);
+      document.getElementById('recProgressBar').style.width = '100%';
+      document.getElementById('recTimerDisplay').textContent = `${sec} / 15s`;
+      document.getElementById('recStatusText').textContent = `✓ CAPTURED ${sec}s (MONO 16B / 44.1KHZ) — EXPORT READY`;
+      document.querySelectorAll('.export-btn').forEach(b => b.disabled = false);
+      showToast(`CAPTURED ${sec}s MONO 16-BIT 44100HZ`);
+    }
+
+    function encodeMono16BitWav(int16Samples, sampleRate = 44100) {
+      const dataSize = int16Samples.length * 2;
+      const buffer = new ArrayBuffer(44 + dataSize);
+      const view = new DataView(buffer);
+      const writeStr = (off, str) => {
+        for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i));
+      };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + dataSize, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, dataSize, true);
+      let pos = 44;
+      for (let i = 0; i < int16Samples.length; i++, pos += 2) {
+        view.setInt16(pos, int16Samples[i], true);
+      }
+      return new Blob([buffer], { type: 'audio/wav' });
+    }
+
+    function encodeMono16BitMp3(int16Samples, sampleRate = 44100, kbps = 192) {
+      if (typeof lamejs === 'undefined') throw new Error('lamejs unavailable');
+      const encoder = new lamejs.Mp3Encoder(1, sampleRate, kbps);
+      const chunks = [];
+      for (let i = 0; i < int16Samples.length; i += 1152) {
+        const buf = encoder.encodeBuffer(int16Samples.subarray(i, i + 1152));
+        if (buf.length > 0) chunks.push(buf);
+      }
+      const endBuf = encoder.flush();
+      if (endBuf.length > 0) chunks.push(endBuf);
+      return new Blob(chunks, { type: 'audio/mpeg' });
+    }
+
+    function encodeMono16BitFlac(int16Samples, sampleRate = 44100) {
+      const totalSamples = int16Samples.length;
+      const blockSize = 4096;
+      const outChunks = [];
+
+      const crc8 = (bytes) => {
+        let crc = 0;
+        for (let i = 0; i < bytes.length; i++) {
+          crc ^= bytes[i];
+          for (let b = 0; b < 8; b++) crc = (crc & 0x80) ? ((crc << 1) ^ 0x07) & 0xff : (crc << 1) & 0xff;
+        }
+        return crc;
+      };
+
+      const crc16 = (bytes) => {
+        let crc = 0;
+        for (let i = 0; i < bytes.length; i++) {
+          crc ^= (bytes[i] << 8);
+          for (let b = 0; b < 8; b++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x8005) & 0xffff : (crc << 1) & 0xffff;
+        }
+        return crc;
+      };
+
+      const encodeUtf8 = (val) => {
+        if (val < 0x80) return [val];
+        if (val < 0x800) return [0xc0 | (val >> 6), 0x80 | (val & 0x3f)];
+        if (val < 0x10000) return [0xe0 | (val >> 12), 0x80 | ((val >> 6) & 0x3f), 0x80 | (val & 0x3f)];
+        return [0xf0 | (val >> 18), 0x80 | ((val >> 12) & 0x3f), 0x80 | ((val >> 6) & 0x3f), 0x80 | (val & 0x3f)];
+      };
+
+      outChunks.push(new Uint8Array([0x66, 0x4c, 0x61, 0x43]));
+      const streamInfo = new Uint8Array(38);
+      streamInfo[0] = 0x80;
+      streamInfo[3] = 34;
+      streamInfo[4] = (blockSize >> 8) & 0xff;
+      streamInfo[5] = blockSize & 0xff;
+      streamInfo[6] = (blockSize >> 8) & 0xff;
+      streamInfo[7] = blockSize & 0xff;
+      const sr = sampleRate & 0xfffff;
+      const totalHi = Math.floor(totalSamples / 0x100000000) & 0x0f;
+      const totalLo = totalSamples >>> 0;
+      streamInfo[14] = (sr >> 12) & 0xff;
+      streamInfo[15] = (sr >> 4) & 0xff;
+      streamInfo[16] = ((sr & 0x0f) << 4) | 0;
+      streamInfo[17] = (15 << 4) | totalHi;
+      streamInfo[18] = (totalLo >>> 24) & 0xff;
+      streamInfo[19] = (totalLo >>> 16) & 0xff;
+      streamInfo[20] = (totalLo >>> 8) & 0xff;
+      streamInfo[21] = totalLo & 0xff;
+      outChunks.push(streamInfo);
+
+      let frameIndex = 0;
+      for (let offset = 0; offset < totalSamples; offset += blockSize, frameIndex++) {
+        const curBlockSize = Math.min(blockSize, totalSamples - offset);
+        const isExact4096 = curBlockSize === 4096;
+        const headerBytes = [0xff, 0xf8, isExact4096 ? 0xc9 : 0x79, 0x08, ...encodeUtf8(frameIndex)];
+        if (!isExact4096) {
+          const bsMinus1 = curBlockSize - 1;
+          headerBytes.push((bsMinus1 >> 8) & 0xff, bsMinus1 & 0xff);
+        }
+        headerBytes.push(crc8(headerBytes));
+
+        const frameBuf = new Uint8Array(headerBytes.length + 1 + curBlockSize * 2 + 2);
+        frameBuf.set(headerBytes, 0);
+        let p = headerBytes.length;
+        frameBuf[p++] = 0x02;
+        for (let i = 0; i < curBlockSize; i++) {
+          const s = int16Samples[offset + i];
+          frameBuf[p++] = (s >> 8) & 0xff;
+          frameBuf[p++] = s & 0xff;
+        }
+        const fCrc = crc16(frameBuf.subarray(0, p));
+        frameBuf[p++] = (fCrc >> 8) & 0xff;
+        frameBuf[p++] = fCrc & 0xff;
+        outChunks.push(frameBuf);
+      }
+      return new Blob(outChunks, { type: 'audio/flac' });
+    }
+
+    function exportRecordedAudio(format) {
+      if (!recState.recordedInt16 || recState.recordedInt16.length === 0) {
+        showToast('RECORD 15s FIRST');
+        return;
+      }
+      try {
+        let blob;
+        if (format === 'wav') blob = encodeMono16BitWav(recState.recordedInt16, TARGET_EXPORT_SR);
+        else if (format === 'mp3') blob = encodeMono16BitMp3(recState.recordedInt16, TARGET_EXPORT_SR, 192);
+        else if (format === 'flac') blob = encodeMono16BitFlac(recState.recordedInt16, TARGET_EXPORT_SR);
+        else return;
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `ZOMBIE-DRUMZ_mono_16bit_44100Hz.${format}`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast(`EXPORTED ${format.toUpperCase()} (${(blob.size / 1024).toFixed(1)} KB)`);
+      } catch (e) {
+        showToast(`EXPORT ERR: ${e.message}`);
+      }
+    }
+
+    // =========================================================================
+    // SEQUENCER RENDERING & DIRECT PLAYHEAD DOM MUTATION (SMOOTH 60FPS)
+    // =========================================================================
+    function renderSequencerGrid() {
+      const container = document.getElementById('sequencerRows');
+      container.innerHTML = '';
+
+      state.slices.forEach((slice, sIdx) => {
+        const isSelected = state.selectedSlice === sIdx;
+        const row = document.createElement('div');
+        row.className = `grid grid-cols-[205px_340px_1fr] gap-2.5 items-center p-1.5 border ${
+          isSelected ? 'zd-box-bright' : 'zd-box'
+        }`;
+
+        // Left: Pad + Mute/Solo
+        const leftCol = document.createElement('div');
+        leftCol.className = 'flex items-center justify-between gap-1.5';
+
+        const padBtn = document.createElement('button');
+        padBtn.id = `pad-btn-${sIdx}`;
+        padBtn.className = `zd-btn flex-1 flex items-center gap-2 px-2 py-1.5 text-left ${
+          isSelected ? 'border-[#00FF66] text-[#00FF66]' : ''
+        }`;
+        padBtn.innerHTML = `
+          <span class="w-5 h-5 border border-[#22C55E] flex items-center justify-center text-[10px] font-extrabold text-[#00FF66] shrink-0">
+            ${sIdx + 1}
+          </span>
+          <div class="truncate">
+            <div class="font-bold text-xs leading-tight truncate">${slice.name}</div>
+            <div class="text-[9px] text-[#4ADE80]/80 leading-tight truncate">${slice.sub} · ${slice.idmLabel}</div>
+          </div>
+        `;
+        padBtn.addEventListener('click', () => {
+          selectSlice(sIdx);
+          triggerSlice(sIdx, null, true);
+        });
+
+        const msWrap = document.createElement('div');
+        msWrap.className = 'flex flex-col gap-0.5 shrink-0';
+
+        const muteBtn = document.createElement('button');
+        muteBtn.textContent = 'M';
+        muteBtn.title = 'Mute Slice';
+        muteBtn.className = `zd-btn w-5 h-4 text-[9px] font-bold ${slice.muted ? 'active-state' : ''}`;
+        muteBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          slice.muted = !slice.muted;
+          renderSequencerGrid();
+        });
+
+        const soloBtn = document.createElement('button');
+        soloBtn.textContent = 'S';
+        soloBtn.title = 'Solo Slice';
+        soloBtn.className = `zd-btn w-5 h-4 text-[9px] font-bold ${slice.solo ? 'active-state' : ''}`;
+        soloBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          slice.solo = !slice.solo;
+          renderSequencerGrid();
+        });
+
+        msWrap.appendChild(muteBtn);
+        msWrap.appendChild(soloBtn);
+        leftCol.appendChild(padBtn);
+        leftCol.appendChild(msWrap);
+
+        // Middle: 8 FX toggles
+        const fxCol = document.createElement('div');
+        fxCol.className = 'grid grid-cols-4 gap-1 bg-[#030503] p-1 border border-[#1B3B22]';
+        FX_DEFS.forEach(fxDef => {
+          const isOn = slice.fx[fxDef.key];
+          const fxBtn = document.createElement('button');
+          fxBtn.textContent = fxDef.label;
+          fxBtn.title = `${slice.name}: ${fxDef.title}`;
+          fxBtn.className = `zd-btn py-1 px-1 text-[9px] font-bold ${isOn ? 'active-state' : ''}`;
+          fxBtn.addEventListener('click', () => {
+            slice.fx[fxDef.key] = !slice.fx[fxDef.key];
+            selectSlice(sIdx);
+            if (!state.isPlaying) triggerSlice(sIdx, null, true);
+          });
+          fxCol.appendChild(fxBtn);
+        });
+
+        // Right: 16 Steps
+        const stepsCol = document.createElement('div');
+        stepsCol.className = 'grid gap-1';
+        stepsCol.style.gridTemplateColumns = 'repeat(16, minmax(0, 1fr))';
+
+        for (let step = 0; step < 16; step++) {
+          const active = state.grid[sIdx][step] === 1;
+          const isBeat = step % 4 === 0;
+          const stepBtn = document.createElement('button');
+          stepBtn.id = `step-${sIdx}-${step}`;
+          stepBtn.className = `step-cell h-8 border flex items-center justify-center text-[10px] font-bold cursor-pointer ${
+            active
+              ? 'step-on'
+              : isBeat
+                ? 'bg-[#0B150C] border-[#25522F] text-[#4ADE80]'
+                : 'bg-[#050805] border-[#152D1A] text-[#22C55E]/50'
+          }`;
+          stepBtn.textContent = active ? '■' : '·';
+          stepBtn.addEventListener('click', () => {
+            state.grid[sIdx][step] = state.grid[sIdx][step] ? 0 : 1;
+            if (state.grid[sIdx][step] === 1 && !state.isPlaying) {
+              triggerSlice(sIdx, null, true);
+            }
+            renderSequencerGrid();
+            renderAndroidSequencer();
+            broadcastWirelessState('grid');
+          });
+          stepsCol.appendChild(stepBtn);
+        }
+
+        row.appendChild(leftCol);
+        row.appendChild(fxCol);
+        row.appendChild(stepsCol);
+        container.appendChild(row);
+      });
+
+      if (state.isPlaying && state.lastHighlightedStep >= 0) {
+        updatePlayheadUI(state.lastHighlightedStep);
+      }
+    }
+
+    function updatePlayheadUI(activeStep) {
+      const prev = state.lastHighlightedStep;
+      if (prev >= 0 && prev < 16) {
+        for (let s = 0; s < 8; s++) {
+          const el = document.getElementById(`step-${s}-${prev}`);
+          if (el) el.classList.remove('playhead-active');
+        }
+        const aPrev = document.getElementById(`android-step-${prev}`);
+        if (aPrev) aPrev.classList.remove('playhead-active');
+      }
+      if (activeStep >= 0 && activeStep < 16) {
+        for (let s = 0; s < 8; s++) {
+          const el = document.getElementById(`step-${s}-${activeStep}`);
+          if (el) el.classList.add('playhead-active');
+        }
+        const aNext = document.getElementById(`android-step-${activeStep}`);
+        if (aNext) aNext.classList.add('playhead-active');
+      }
+      state.lastHighlightedStep = activeStep;
+    }
+
+    function flashPadButton(sIdx) {
+      const btn = document.getElementById(`pad-btn-${sIdx}`);
+      if (btn) {
+        btn.classList.add('triggered');
+        setTimeout(() => btn.classList.remove('triggered'), 90);
+      }
+      const aPad = document.getElementById(`android-pad-${sIdx}`);
+      if (aPad) {
+        aPad.classList.add('triggered');
+        setTimeout(() => aPad.classList.remove('triggered'), 90);
+      }
+    }
+
+    function selectSlice(sIdx) {
+      state.selectedSlice = sIdx;
+      const slice = state.slices[sIdx];
+      document.getElementById('selectedSliceBadge').textContent = slice.code;
+      document.getElementById('selectedSliceTitle').textContent = `SLICE ${sIdx + 1} — ${slice.name.toUpperCase()} (${slice.sub.toUpperCase()})`;
+
+      const p = slice.params;
+      document.getElementById('paramPitch').value = p.pitchSemis;
+      document.getElementById('paramPitchVal').textContent = `${p.pitchSemis > 0 ? '+' : ''}${p.pitchSemis} st`;
+
+      document.getElementById('paramDist').value = p.distDrive;
+      document.getElementById('paramDistVal').textContent = `${p.distDrive}%`;
+
+      document.getElementById('paramRing').value = p.ringFreq;
+      document.getElementById('paramRingVal').textContent = `${p.ringFreq} Hz`;
+
+      document.getElementById('paramRepeat').value = p.repeatCount;
+      document.getElementById('paramRepeatVal').textContent = `1/${p.repeatCount * 8} (${p.repeatCount}x)`;
+
+      const fbPct = Math.round(p.delayFeedback * 100);
+      document.getElementById('paramDelay').value = fbPct;
+      document.getElementById('paramDelayVal').textContent = `${fbPct}%`;
+
+      renderSequencerGrid();
+      renderAndroidSequencer();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastMessage');
+      el.textContent = msg;
+    }
+
+    // =========================================================================
+    // PRESETS & IDM MUTATION
+    // =========================================================================
+    function applyPreset(presetName) {
+      if (presetName === 'mutate') {
+        for (let s = 0; s < 8; s++) {
+          for (let step = 0; step < 16; step++) {
+            if (s === 0 && step === 0) state.grid[s][step] = 1;
+            else if (s === 2 && (step === 4 || step === 12)) state.grid[s][step] = Math.random() > 0.25 ? 1 : 0;
+            else state.grid[s][step] = Math.random() < (s >= 4 ? 0.34 : 0.16) ? 1 : 0;
+          }
+        }
+        showToast('MUTATED SEQUENCE');
+      } else if (PATTERNS[presetName]) {
+        state.grid = PATTERNS[presetName].map(r => [...r]);
+        showToast(`PRESET: ${presetName.toUpperCase()}`);
+      }
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.classList.toggle('active-state', btn.dataset.preset === presetName);
+      });
+      renderSequencerGrid();
+      renderAndroidSequencer();
+      broadcastWirelessState('grid');
+    }
+
+    function cycleNextPreset() {
+      state.presetCursor = (state.presetCursor + 1) % state.presetOrder.length;
+      applyPreset(state.presetOrder[state.presetCursor]);
+    }
+
+    function randomizeSliceFx() {
+      const keys = FX_DEFS.map(f => f.key);
+      state.slices.forEach(slice => {
+        keys.forEach(k => slice.fx[k] = false);
+        if (Math.random() > 0.25) {
+          slice.fx[keys[Math.floor(Math.random() * keys.length)]] = true;
+          if (Math.random() > 0.6) {
+            slice.fx[keys[Math.floor(Math.random() * keys.length)]] = true;
+          }
+        }
+        slice.params.pitchSemis = Math.floor(Math.random() * 17) - 8;
+        slice.params.repeatCount = [2, 3, 4, 6][Math.floor(Math.random() * 4)];
+      });
+      selectSlice(state.selectedSlice);
+      showToast('FX CHAOS APPLIED');
+    }
+
+    function clearAllSliceFx() {
+      state.slices.forEach(slice => {
+        Object.keys(slice.fx).forEach(k => slice.fx[k] = false);
+      });
+      selectSlice(state.selectedSlice);
+      showToast('ALL SLICE FX OFF');
+    }
+
+    function mutateToIdmPercussion() {
+      initAudioEngine();
+      const keys = FX_DEFS.map(f => f.key);
+      const shuffled = [...IDM_ARCHETYPES].sort(() => Math.random() - 0.5);
+      state.slices.forEach((slice, idx) => {
+        slice.idmLabel = shuffled[idx % shuffled.length].label;
+        slice.idmSeed = Math.floor(Math.random() * 999999) + 1;
+        keys.forEach(k => slice.fx[k] = false);
+        const pool = [...keys].sort(() => Math.random() - 0.5);
+        const count = 2 + Math.floor(Math.random() * 2);
+        for (let i = 0; i < count; i++) slice.fx[pool[i]] = true;
+        slice.params.pitchSemis = Math.floor(Math.random() * 25) - 12;
+        slice.params.distDrive = 45 + Math.floor(Math.random() * 56);
+        slice.params.ringFreq = 60 + Math.floor(Math.random() * 114) * 10;
+        slice.params.repeatCount = [2, 3, 4, 6, 8][Math.floor(Math.random() * 5)];
+        slice.params.delayFeedback = Number((0.25 + Math.random() * 0.55).toFixed(2));
+      });
+      if (state.amenIdmMix < 0.25) setAmenIdmMix(0.85);
+      selectSlice(state.selectedSlice);
+      showToast('MUTATED TO IDM PERCUSSION');
+      if (!state.isPlaying) triggerSlice(state.selectedSlice, null, true);
+    }
+
+    function setAmenIdmMix(val) {
+      const clamped = Math.max(0, Math.min(1, val));
+      state.amenIdmMix = clamped;
+      const idmPct = Math.round(clamped * 100);
+      const amenPct = 100 - idmPct;
+      const needle = document.getElementById('amenIdmKnobIndicator');
+      if (needle) needle.style.transform = `rotate(${clamped * 270 - 135}deg)`;
+      const knob = document.getElementById('amenIdmKnob');
+      if (knob) knob.setAttribute('aria-valuenow', idmPct);
+      const mainVal = document.getElementById('amenIdmMixValue');
+      const subVal = document.getElementById('amenIdmMixSub');
+      if (mainVal) mainVal.textContent = idmPct === 0 ? '100% AMEN' : idmPct === 100 ? '100% IDM' : `${idmPct}% IDM`;
+      if (subVal) subVal.textContent = `${amenPct}% AMEN · ${idmPct}% IDM`;
+    }
+
+    function initAmenIdmKnob() {
+      const knob = document.getElementById('amenIdmKnob');
+      if (!knob) return;
+      let dragging = false, startY = 0, startMix = state.amenIdmMix;
+      knob.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        dragging = true; startY = e.clientY; startMix = state.amenIdmMix;
+        knob.classList.add('dragging');
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (dragging) setAmenIdmMix(startMix + (startY - e.clientY) / 110);
+      });
+      window.addEventListener('mouseup', () => {
+        if (dragging) { dragging = false; knob.classList.remove('dragging'); }
+      });
+      knob.addEventListener('touchstart', (e) => {
+        if (e.touches[0]) { dragging = true; startY = e.touches[0].clientY; startMix = state.amenIdmMix; }
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (dragging && e.touches[0]) setAmenIdmMix(startMix + (startY - e.touches[0].clientY) / 110);
+      }, { passive: true });
+      window.addEventListener('touchend', () => { dragging = false; });
+      knob.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        setAmenIdmMix(state.amenIdmMix + (e.deltaY < 0 ? 0.05 : -0.05));
+      }, { passive: false });
+      setAmenIdmMix(state.amenIdmMix);
+    }
+
+    // =========================================================================
+    // 2 MIDI-USB MAPPING OPTIONS (ABLETON LIVE STYLE: LEARN + TEMPLATE MAP)
+    // =========================================================================
+    function executeMappedFunction(funcId) {
+      switch (funcId) {
+        case 'play_stop': togglePlayStop(); break;
+        case 'rec_15s': startPlayAndRecord15s(); break;
+        case 'mutate_idm': mutateToIdmPercussion(); break;
+        case 'fx_chaos': randomizeSliceFx(); break;
+        case 'clear_fx': clearAllSliceFx(); break;
+        case 'next_preset': cycleNextPreset(); break;
+        case 'slice_1': selectSlice(0); triggerSlice(0, null, true); break;
+        case 'slice_2': selectSlice(1); triggerSlice(1, null, true); break;
+        case 'slice_3': selectSlice(2); triggerSlice(2, null, true); break;
+        case 'slice_4': selectSlice(3); triggerSlice(3, null, true); break;
+        case 'slice_5': selectSlice(4); triggerSlice(4, null, true); break;
+        case 'slice_6': selectSlice(5); triggerSlice(5, null, true); break;
+        case 'slice_7': selectSlice(6); triggerSlice(6, null, true); break;
+        case 'slice_8': selectSlice(7); triggerSlice(7, null, true); break;
+      }
+    }
+
+    function formatMidiBinding(m) {
+      if (!m) return 'UNMAPPED';
+      return `${m.type.toUpperCase()} ${m.num}`;
+    }
+
+    function handleIncomingMidiMessage(statusByte, data1, data2) {
+      const cmd = statusByte & 0xf0;
+      const ch = (statusByte & 0x0f) + 1;
+      let msgType = null;
+      if ((cmd === 0x90 && data2 > 0)) msgType = 'note';
+      else if (cmd === 0xb0 && data2 > 0) msgType = 'cc';
+
+      const readout = document.getElementById('midiMonitorReadout');
+      if (readout) {
+        readout.textContent = `CH ${ch} · ${(msgType || 'MSG').toUpperCase()} #${data1} · VAL ${data2}`;
+      }
+
+      if (!msgType) return;
+
+      // Option 1: MIDI Learn capture
+      if (state.midiMode === 'learn' && state.learningFuncId) {
+        state.midiMappings[state.learningFuncId] = { type: msgType, num: data1 };
+        const learnedLabel = MAPPABLE_FUNCTIONS.find(f => f.id === state.learningFuncId)?.label || state.learningFuncId;
+        state.learningFuncId = null;
+        document.getElementById('midiLearnHint').textContent = `CAPTURED ${msgType.toUpperCase()} #${data1} -> ${learnedLabel}`;
+        renderMidiLearnList();
+        showToast(`MAPPED ${learnedLabel} = ${msgType.toUpperCase()} ${data1}`);
+        return;
+      }
+
+      // Trigger matching mapped function
+      for (const fn of MAPPABLE_FUNCTIONS) {
+        const bind = state.midiMappings[fn.id];
+        if (bind && bind.type === msgType && bind.num === data1) {
+          executeMappedFunction(fn.id);
+          break;
+        }
+      }
+    }
+
+    function renderMidiLearnList() {
+      const container = document.getElementById('midiLearnList');
+      if (!container) return;
+      container.innerHTML = '';
+
+      MAPPABLE_FUNCTIONS.forEach(fn => {
+        const isLearning = state.learningFuncId === fn.id;
+        const bind = state.midiMappings[fn.id];
+        const row = document.createElement('div');
+        row.className = `flex items-center justify-between px-2 py-1 border text-[10px] ${
+          isLearning ? 'border-[#00FF66] bg-[#0B190D]' : 'border-[#1B3B22] bg-[#030503]'
+        }`;
+        row.innerHTML = `
+          <div class="truncate pr-1">
+            <span class="font-bold text-[#A7F3D0]">${fn.label}</span>
+            <span class="text-[#00FF66] ml-1">[${formatMidiBinding(bind)}]</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button data-learn="${fn.id}" class="zd-btn px-1.5 py-0.5 text-[9px] font-bold uppercase ${isLearning ? 'active-state' : ''}">
+              ${isLearning ? 'LISTENING...' : 'LEARN'}
+            </button>
+            <button data-test="${fn.id}" class="zd-btn px-1.5 py-0.5 text-[9px] uppercase" title="Test trigger">
+              RUN
+            </button>
+          </div>
+        `;
+        row.querySelector('[data-learn]').addEventListener('click', () => {
+          state.learningFuncId = state.learningFuncId === fn.id ? null : fn.id;
+          document.getElementById('midiLearnHint').textContent = state.learningFuncId
+            ? `LEARNING [${fn.label}]: PRESS MIDI PAD/KEY/CC OR CLICK SIMULATE MIDI IN`
+            : 'Click LEARN on any function, then hit a MIDI pad/key/CC (or SIMULATE MIDI IN).';
+          renderMidiLearnList();
+        });
+        row.querySelector('[data-test]').addEventListener('click', () => executeMappedFunction(fn.id));
+        container.appendChild(row);
+      });
+    }
+
+    function renderMidiTemplateTable() {
+      const container = document.getElementById('midiTemplateTable');
+      if (!container) return;
+      container.innerHTML = '';
+
+      MAPPABLE_FUNCTIONS.forEach(fn => {
+        const cur = state.midiMappings[fn.id];
+        const isTemplateActive = cur && cur.type === fn.defaultType && cur.num === fn.defaultNum;
+        const card = document.createElement('div');
+        card.className = `flex items-center justify-between px-2 py-1 border bg-[#030503] ${
+          isTemplateActive ? 'border-[#22C55E]' : 'border-[#1B3B22]'
+        }`;
+        card.innerHTML = `
+          <span class="font-bold text-[#86EFAC] truncate">${fn.label}</span>
+          <span class="text-[#00FF66] font-extrabold shrink-0 ml-2">ABLETON ${fn.defaultType.toUpperCase()} ${fn.defaultNum}</span>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function applyAbletonTemplateMap() {
+      MAPPABLE_FUNCTIONS.forEach(fn => {
+        state.midiMappings[fn.id] = { type: fn.defaultType, num: fn.defaultNum };
+      });
+      renderMidiLearnList();
+      renderMidiTemplateTable();
+      showToast('LOADED ABLETON TEMPLATE MAP');
+    }
+
+    async function scanUsbMidi() {
+      if (!navigator.requestMIDIAccess) {
+        showToast('WEB MIDI UNAVAILABLE — USE SIMULATE OR TEMPLATE');
+        return;
+      }
+      try {
+        const access = await navigator.requestMIDIAccess();
+        state.midiAccess = access;
+        const select = document.getElementById('midiInputSelect');
+        select.innerHTML = '';
+
+        const inputs = Array.from(access.inputs.values());
+        if (inputs.length === 0) {
+          select.innerHTML = '<option value="">NO MIDI-USB DEVICE FOUND</option>';
+          document.getElementById('midiStatusBadge').textContent = 'MIDI: 0 DEVICES';
+          showToast('NO MIDI-USB CONTROLLER FOUND');
+          return;
+        }
+
+        inputs.forEach((inp, idx) => {
+          const opt = document.createElement('option');
+          opt.value = inp.id;
+          opt.textContent = inp.name || `USB-MIDI IN ${idx + 1}`;
+          select.appendChild(opt);
+          inp.onmidimessage = (msg) => {
+            if (!state.selectedMidiInputId || state.selectedMidiInputId === inp.id) {
+              const [st, d1 = 0, d2 = 0] = msg.data;
+              handleIncomingMidiMessage(st, d1, d2);
+            }
+          };
+        });
+
+        state.selectedMidiInputId = inputs[0].id;
+        document.getElementById('midiStatusBadge').textContent = `MIDI: ${inputs.length} USB IN`;
+        showToast(`CONNECTED ${inputs[0].name || 'USB-MIDI'}`);
+      } catch (err) {
+        showToast('MIDI ACCESS DENIED');
+      }
+    }
+
+    // =========================================================================
+    // WI-FI / BLUETOOTH CONNECTIVITY & ANDROID PHONE SIMPLE SEQUENCER
+    // =========================================================================
+    let syncChannel = null;
+
+    function setupWirelessSync() {
+      const connectRoom = (roomCode) => {
+        const clean = (roomCode || 'ZMB-808').trim().toUpperCase().slice(0, 12) || 'ZMB-808';
+        state.wifiRoom = clean;
+        document.getElementById('wifiRoomCode').textContent = `ROOM: ${clean}`;
+        if (syncChannel) syncChannel.close();
+        if ('BroadcastChannel' in window) {
+          syncChannel = new BroadcastChannel(`zombie_drumz_${clean}`);
+          syncChannel.onmessage = (ev) => {
+            const payload = ev.data;
+            if (!payload || payload.origin === clientId) return;
+            if (payload.type === 'grid' && Array.isArray(payload.grid)) {
+              state.grid = payload.grid;
+              renderSequencerGrid();
+              renderAndroidSequencer();
+            } else if (payload.type === 'bpm' && typeof payload.bpm === 'number') {
+              state.bpm = payload.bpm;
+              document.getElementById('bpmSlider').value = state.bpm;
+              document.getElementById('bpmValue').textContent = state.bpm;
+            } else if (payload.type === 'trigger' && typeof payload.slice === 'number') {
+              selectSlice(payload.slice);
+              triggerSlice(payload.slice, null, true);
+            } else if (payload.type === 'transport' && payload.isPlaying !== state.isPlaying) {
+              togglePlayStop();
+            }
+          };
+        }
+        state.wifiConnected = true;
+        updateWirelessBadge();
+        showToast(`WI-FI SYNC ACTIVE: ${clean}`);
+      };
+
+      connectRoom(state.wifiRoom);
+
+      document.getElementById('wifiConnectBtn').addEventListener('click', () => {
+        connectRoom(document.getElementById('wifiRoomInput').value);
+      });
+
+      document.getElementById('wifiCopyUrlBtn').addEventListener('click', () => {
+        const url = `${window.location.href.split('#')[0]}#room=${encodeURIComponent(state.wifiRoom)}`;
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+        showToast(`COPIED ROOM LINK [${state.wifiRoom}]`);
+      });
+
+      document.getElementById('btScanBtn').addEventListener('click', async () => {
+        if (navigator.bluetooth && navigator.bluetooth.requestDevice) {
+          try {
+            const device = await navigator.bluetooth.requestDevice({
+              acceptAllDevices: true,
+              optionalServices: ['battery_service']
+            });
+            state.btConnected = true;
+            state.btName = device.name || 'BT-DEVICE';
+            document.getElementById('btDeviceName').textContent = state.btName.toUpperCase();
+            updateWirelessBadge();
+            showToast(`BT PAIRED: ${state.btName}`);
+          } catch (_) {
+            showToast('BT SCAN CANCELLED');
+          }
+        } else {
+          showToast('WEB BT UNAVAILABLE — USE PAIR ANDROID BT');
+        }
+      });
+
+      document.getElementById('btBridgeSimBtn').addEventListener('click', () => {
+        state.btConnected = !state.btConnected;
+        state.btName = state.btConnected ? 'ANDROID-BLE' : 'NONE';
+        document.getElementById('btDeviceName').textContent = state.btName;
+        updateWirelessBadge();
+        showToast(state.btConnected ? 'ANDROID BT LINKED' : 'ANDROID BT DISCONNECTED');
+      });
+    }
+
+    const clientId = `zd_${Math.random().toString(36).slice(2, 8)}`;
+    function broadcastWirelessState(type) {
+      if (!syncChannel || !state.wifiConnected) return;
+      try {
+        if (type === 'grid') syncChannel.postMessage({ origin: clientId, type: 'grid', grid: state.grid });
+        else if (type === 'bpm') syncChannel.postMessage({ origin: clientId, type: 'bpm', bpm: state.bpm });
+        else if (type === 'transport') syncChannel.postMessage({ origin: clientId, type: 'transport', isPlaying: state.isPlaying });
+      } catch (_) {}
+    }
+
+    function updateWirelessBadge() {
+      const badge = document.getElementById('wirelessStatusBadge');
+      const parts = [];
+      if (state.wifiConnected) parts.push(`WI-FI:${state.wifiRoom}`);
+      if (state.btConnected) parts.push(`BT:${state.btName}`);
+      badge.textContent = parts.length ? `LINK: ${parts.join(' + ')}` : 'LINK: OFFLINE';
+    }
+
+    function renderAndroidSequencer() {
+      const padsEl = document.getElementById('androidPadsGrid');
+      const stepsEl = document.getElementById('androidStepsGrid');
+      const laneLabel = document.getElementById('androidActiveLaneLabel');
+      if (!padsEl || !stepsEl) return;
+
+      const sIdx = state.selectedSlice;
+      const slice = state.slices[sIdx];
+      laneLabel.textContent = `LANE: ${sIdx + 1} ${slice.name.toUpperCase()}`;
+
+      padsEl.innerHTML = '';
+      state.slices.forEach((sl, idx) => {
+        const btn = document.createElement('button');
+        btn.id = `android-pad-${idx}`;
+        btn.className = `zd-btn py-2 px-1 text-[10px] font-extrabold uppercase truncate ${
+          idx === sIdx ? 'active-state' : ''
+        }`;
+        btn.textContent = `${idx + 1}:${sl.code}`;
+        btn.title = sl.name;
+        btn.addEventListener('click', () => {
+          selectSlice(idx);
+          triggerSlice(idx, null, true);
+        });
+        padsEl.appendChild(btn);
+      });
+
+      stepsEl.innerHTML = '';
+      for (let st = 0; st < 16; st++) {
+        const on = state.grid[sIdx][st] === 1;
+        const isPlay = state.isPlaying && state.lastHighlightedStep === st;
+        const btn = document.createElement('button');
+        btn.id = `android-step-${st}`;
+        btn.className = `step-cell py-2.5 text-[11px] font-extrabold border cursor-pointer ${
+          on ? 'step-on' : 'bg-[#030503] border-[#1B3B22] text-[#4ADE80]'
+        } ${isPlay ? 'playhead-active' : ''}`;
+        btn.textContent = st + 1;
+        btn.addEventListener('click', () => {
+          state.grid[sIdx][st] = state.grid[sIdx][st] ? 0 : 1;
+          if (state.grid[sIdx][st] === 1 && !state.isPlaying) {
+            triggerSlice(sIdx, null, true);
+          }
+          renderSequencerGrid();
+          renderAndroidSequencer();
+          broadcastWirelessState('grid');
+        });
+        stepsEl.appendChild(btn);
+      }
+    }
+
+    // =========================================================================
+    // 60FPS BLACK & GREEN VISUALIZER
+    // =========================================================================
+    function startVisualizerLoop() {
+      const canvas = document.getElementById('visualizerCanvas');
+      const ctx = canvas.getContext('2d');
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      function draw() {
+        requestAnimationFrame(draw);
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.fillStyle = '#030503';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = '#122917';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, h / 2);
+        ctx.lineTo(w, h / 2);
+        ctx.stroke();
+
+        if (!analyserNode) return;
+
+        if (state.vizMode === 'scope') {
+          const len = analyserNode.fftSize;
+          const data = new Uint8Array(len);
+          analyserNode.getByteTimeDomainData(data);
+          ctx.lineWidth = 1.5 * (window.devicePixelRatio || 1);
+          ctx.strokeStyle = '#00FF66';
+          ctx.beginPath();
+          const sliceW = w / len;
+          for (let i = 0; i < len; i++) {
+            const y = ((data[i] / 128.0) * h) / 2;
+            if (i === 0) ctx.moveTo(0, y);
+            else ctx.lineTo(i * sliceW, y);
+          }
+          ctx.stroke();
+        } else {
+          const data = new Uint8Array(analyserNode.frequencyBinCount);
+          analyserNode.getByteFrequencyData(data);
+          const bars = 64;
+          const barW = w / bars;
+          for (let i = 0; i < bars; i++) {
+            const val = data[i * 2] / 255;
+            const bh = val * h * 0.9;
+            ctx.fillStyle = val > 0.7 ? '#00FF66' : '#22C55E';
+            ctx.fillRect(i * barW + 1, h - bh, Math.max(1, barW - 2), bh);
+          }
+        }
+      }
+      draw();
+    }
+
+    // =========================================================================
+    // INITIALIZATION & EVENT BINDINGS
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.location.hash.startsWith('#room=')) {
+        const r = decodeURIComponent(window.location.hash.slice(6)).trim().toUpperCase().slice(0, 12);
+        if (r) {
+          state.wifiRoom = r;
+          document.getElementById('wifiRoomInput').value = r;
+        }
+      }
+
+      renderSequencerGrid();
+      selectSlice(0);
+      initAmenIdmKnob();
+      renderMidiLearnList();
+      renderMidiTemplateTable();
+      setupWirelessSync();
+      renderAndroidSequencer();
+      startVisualizerLoop();
+
+      document.getElementById('playStopBtn').addEventListener('click', togglePlayStop);
+      document.getElementById('playRecBtn').addEventListener('click', startPlayAndRecord15s);
+      document.getElementById('exportWavBtn').addEventListener('click', () => exportRecordedAudio('wav'));
+      document.getElementById('exportMp3Btn').addEventListener('click', () => exportRecordedAudio('mp3'));
+      document.getElementById('exportFlacBtn').addEventListener('click', () => exportRecordedAudio('flac'));
+
+      document.getElementById('mutateIdmBtn').addEventListener('click', mutateToIdmPercussion);
+      document.getElementById('mutateAllFxBtn').addEventListener('click', randomizeSliceFx);
+      document.getElementById('clearAllFxBtn').addEventListener('click', clearAllSliceFx);
+      document.getElementById('vizModeBtn').addEventListener('click', () => {
+        state.vizMode = state.vizMode === 'scope' ? 'fft' : 'scope';
+      });
+
+      document.getElementById('audioFileInput').addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) loadCustomBreakFile(e.target.files[0]);
+      });
+
+      document.getElementById('resetSynthKitBtn').addEventListener('click', () => {
+        initAudioEngine();
+        SLICE_DEFS.forEach((def, idx) => Object.assign(state.slices[idx], def));
+        generateSyntheticAmenKit();
+        selectSlice(state.selectedSlice);
+        showToast('SYNTH KIT RESTORED');
+      });
+
+      document.getElementById('bpmSlider').addEventListener('input', (e) => {
+        state.bpm = parseInt(e.target.value, 10);
+        document.getElementById('bpmValue').textContent = state.bpm;
+        broadcastWirelessState('bpm');
+      });
+
+      document.getElementById('swingSlider').addEventListener('input', (e) => {
+        state.swing = parseInt(e.target.value, 10);
+        document.getElementById('swingValue').textContent = state.swing;
+      });
+
+      document.getElementById('volumeSlider').addEventListener('input', (e) => {
+        const pct = parseInt(e.target.value, 10);
+        state.masterVolume = pct / 100;
+        document.getElementById('volumeValue').textContent = pct;
+        if (masterGainNode && audioCtx) {
+          masterGainNode.gain.setTargetAtTime(state.masterVolume, audioCtx.currentTime, 0.015);
+        }
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+      });
+
+      // Slice DSP fine-tune sliders
+      document.getElementById('paramPitch').addEventListener('input', (e) => {
+        const val = parseInt(e.target.value, 10);
+        const slice = state.slices[state.selectedSlice];
+        slice.params.pitchSemis = val;
+        slice.fx.pitch = true;
+        document.getElementById('paramPitchVal').textContent = `${val > 0 ? '+' : ''}${val} st`;
+        renderSequencerGrid();
+      });
+
+      document.getElementById('paramDist').addEventListener('input', (e) => {
+        const val = parseInt(e.target.value, 10);
+        const slice = state.slices[state.selectedSlice];
+        slice.params.distDrive = val;
+        slice.fx.dist = true;
+        document.getElementById('paramDistVal').textContent = `${val}%`;
+        renderSequencerGrid();
+      });
+
+      document.getElementById('paramRing').addEventListener('input', (e) => {
+        const val = parseInt(e.target.value, 10);
+        const slice = state.slices[state.selectedSlice];
+        slice.params.ringFreq = val;
+        slice.fx.ring = true;
+        document.getElementById('paramRingVal').textContent = `${val} Hz`;
+        renderSequencerGrid();
+      });
+
+      document.getElementById('paramRepeat').addEventListener('input', (e) => {
+        const val = parseInt(e.target.value, 10);
+        const slice = state.slices[state.selectedSlice];
+        slice.params.repeatCount = val;
+        slice.fx.repeat = true;
+        document.getElementById('paramRepeatVal').textContent = `1/${val * 8} (${val}x)`;
+        renderSequencerGrid();
+      });
+
+      document.getElementById('paramDelay').addEventListener('input', (e) => {
+        const val = parseInt(e.target.value, 10);
+        const slice = state.slices[state.selectedSlice];
+        slice.params.delayFeedback = val / 100;
+        if (!slice.fx.echo && !slice.fx.delay) slice.fx.delay = true;
+        document.getElementById('paramDelayVal').textContent = `${val}%`;
+        renderSequencerGrid();
+      });
+
+      // MIDI-USB mode tabs & controls
+      document.getElementById('midiModeLearnTab').addEventListener('click', () => {
+        state.midiMode = 'learn';
+        document.getElementById('midiModeLearnTab').classList.add('active-state');
+        document.getElementById('midiModeTemplateTab').classList.remove('active-state');
+        document.getElementById('midiLearnPanel').classList.remove('hidden');
+        document.getElementById('midiLearnPanel').classList.add('flex');
+        document.getElementById('midiTemplatePanel').classList.add('hidden');
+        document.getElementById('midiTemplatePanel').classList.remove('flex');
+      });
+
+      document.getElementById('midiModeTemplateTab').addEventListener('click', () => {
+        state.midiMode = 'template';
+        state.learningFuncId = null;
+        document.getElementById('midiModeTemplateTab').classList.add('active-state');
+        document.getElementById('midiModeLearnTab').classList.remove('active-state');
+        document.getElementById('midiTemplatePanel').classList.remove('hidden');
+        document.getElementById('midiTemplatePanel').classList.add('flex');
+        document.getElementById('midiLearnPanel').classList.add('hidden');
+        document.getElementById('midiLearnPanel').classList.remove('flex');
+        renderMidiLearnList();
+        renderMidiTemplateTable();
+      });
+
+      document.getElementById('midiConnectBtn').addEventListener('click', scanUsbMidi);
+      document.getElementById('midiInputSelect').addEventListener('change', (e) => {
+        state.selectedMidiInputId = e.target.value;
+      });
+      document.getElementById('applyAbletonTemplateBtn').addEventListener('click', applyAbletonTemplateMap);
+
+      document.getElementById('midiSimulateIncomingBtn').addEventListener('click', () => {
+        if (state.learningFuncId) {
+          const fn = MAPPABLE_FUNCTIONS.find(f => f.id === state.learningFuncId);
+          const status = fn?.defaultType === 'note' ? 0x90 : 0xb0;
+          handleIncomingMidiMessage(status, fn?.defaultNum || 20, 127);
+        } else {
+          // Cycle simulated incoming Note 36 (Kick 1)
+          handleIncomingMidiMessage(0x90, 36, 118);
+        }
+      });
+
+      // Android phone sequencer controls
+      document.getElementById('toggleAndroidViewBtn').addEventListener('click', () => {
+        state.androidVisible = !state.androidVisible;
+        const panel = document.getElementById('androidSequencerPanel');
+        const btn = document.getElementById('toggleAndroidViewBtn');
+        panel.classList.toggle('hidden', !state.androidVisible);
+        btn.classList.toggle('active-state', state.androidVisible);
+        btn.textContent = `[ANDROID SEQUENCER: ${state.androidVisible ? 'ON' : 'OFF'}]`;
+      });
+
+      document.getElementById('androidPlayBtn').addEventListener('click', togglePlayStop);
+      document.getElementById('androidMutateBtn').addEventListener('click', mutateToIdmPercussion);
+      document.getElementById('androidBpmDownBtn').addEventListener('click', () => {
+        state.bpm = Math.max(80, state.bpm - 2);
+        document.getElementById('bpmSlider').value = state.bpm;
+        document.getElementById('bpmValue').textContent = state.bpm;
+        broadcastWirelessState('bpm');
+      });
+      document.getElementById('androidBpmUpBtn').addEventListener('click', () => {
+        state.bpm = Math.min(200, state.bpm + 2);
+        document.getElementById('bpmSlider').value = state.bpm;
+        document.getElementById('bpmValue').textContent = state.bpm;
+        broadcastWirelessState('bpm');
+      });
+
+      // Keyboard shortcuts
+      window.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          togglePlayStop();
+        } else if (e.key >= '1' && e.key <= '8') {
+          const idx = parseInt(e.key, 10) - 1;
+          selectSlice(idx);
+          triggerSlice(idx, null, true);
+        }
+      });
+    });
+  </script>
 </body>
 </html>
